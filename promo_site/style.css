@@ -250,3 +250,12 @@ kbd { display: inline-block; min-width: 2em; padding: .1em .45em; text-align: ce
 .trial-bar kbd { margin-right: .15rem; }
 .phone-only { display: none; }
 @media (hover: none) and (pointer: coarse) { .phone-only { display: inline; } }
+
+/* ---- 스크린샷 ---- */
+.media .shot { margin: 0; aspect-ratio: auto; }
+.media .shot a { display: block; }
+.media .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 3px solid #0d0e10; border-radius: 4px; box-shadow: 0 6px 0 rgba(0,0,0,.35); transition: transform .15s; }
+.media .shot a:hover img { transform: translateY(-3px); }
+.media .shot figcaption { margin-top: .5rem; font-size: .88rem; color: #cfccc4; text-align: center; }
+.media .shot:first-child { grid-column: auto; }
+.media .trailer { grid-column: 1 / -1; aspect-ratio: auto; min-height: 120px; }
