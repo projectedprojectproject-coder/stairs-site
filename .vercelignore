@@ -1,3 +1,5 @@
 # 사이트에 필요 없는 것 (자료 만들기 스크립트, 설명 문서)
 /promo_site/tools_*.py
 /README.md
+# promo_site/index.html 은 index.ko.html 과 같다. 파일이 있으면 vercel.json 의 rewrites(언어별 미리보기)가 안 먹어서 배포에서 뺀다
+/promo_site/index.html
