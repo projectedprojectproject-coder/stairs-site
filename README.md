@@ -9,7 +9,8 @@
 | `vercel.json` | 주소 `/` 로 들어오면 `/promo_site/` 로 보낸다 |
 
 - 사이트 그림은 게임 시트에서 잘라 낸 것(`promo_site/tools_crop_sprites.py`)과 게임 화면 캡처(`tools_capture_story.py`, `tools_record_parry_gif.py`)이다.
-- 자리표시(TODO): 가격, 스크린샷·트레일러, 스토어·SNS·프레스 키트·문의 링크, `og:url`·`og:image` 절대 주소.
+- 배포: https://stairs-site-nu.vercel.app (Vercel, `main` 에 푸시하면 다시 배포). 공유 미리보기(`og:*`)도 이 주소를 쓴다.
+- 자리표시(TODO): 가격, 스크린샷·트레일러, 스토어·SNS·프레스 키트·문의 링크.
 
 ## 내 컴퓨터에서 보기
 
