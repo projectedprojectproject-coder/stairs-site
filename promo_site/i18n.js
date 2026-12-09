@@ -3,8 +3,14 @@
  * 게임 대사(스토리 자막 · 구조조정 한마디)는 게임 속 한국어 문구를 옮긴 것. 게임 자체는 한국어로만 나온다.
  */
 window.STAIRS_I18N = {
+  // 한국어는 페이지 본문이 원본. 여기에는 탭 제목·설명만 둔다 (index.en.html · index.zh.html 에서 한국어로 돌아올 때 쓴다 — index.html <head> 와 같게)
+  ko: {
+    'meta.title': '승급의 계단 — Stairs of Promotion',
+    'meta.desc': '구조조정까지 D-30. 회사 빌딩의 계단을 오르며 날아오는 결재판과 스테이플러를 막아 내는 사무실 풍자 픽셀 게임.',
+  },
   en: {
     'meta.title': 'Stairs of Promotion',
+    'meta.og': 'D-30 until restructuring. Climb the stairs and parry the work thrown at you.',
     'meta.desc': 'D-30 until restructuring. An office-satire pixel game: climb the company stairs and parry the clipboards and staplers thrown at you.',
     'brand': 'Stairs of Promotion',
     'brand.title': 'Stairs of Promotion',
@@ -92,6 +98,7 @@ window.STAIRS_I18N = {
 
   zh: {
     'meta.title': '升职阶梯',
+    'meta.og': '距离裁员还有 D-30。爬上楼梯，挡开飞来的工作。',
     'meta.desc': '距离裁员还有 D-30。爬上公司大楼的楼梯，挡开飞来的文件夹和订书机——一款职场讽刺像素游戏。',
     'brand': '升职阶梯',
     'brand.title': '升职阶梯',

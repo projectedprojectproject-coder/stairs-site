@@ -1,5 +1,9 @@
 {
   "redirects": [
     { "source": "/", "destination": "/promo_site/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/promo_site/", "has": [{ "type": "query", "key": "lang", "value": "en" }], "destination": "/promo_site/index.en.html" },
+    { "source": "/promo_site/", "has": [{ "type": "query", "key": "lang", "value": "zh" }], "destination": "/promo_site/index.zh.html" }
   ]
 }

@@ -10,6 +10,7 @@
 
 - 사이트 그림은 게임 시트에서 잘라 낸 것(`promo_site/tools_crop_sprites.py`)과 게임 화면 캡처(`tools_capture_story.py`, `tools_record_parry_gif.py`)이다.
 - 배포: https://stairs-site-nu.vercel.app (Vercel, `main` 에 푸시하면 다시 배포). 공유 미리보기(`og:*`)도 이 주소를 쓴다.
+- 공유 미리보기는 언어별: `?lang=en` · `?lang=zh` 주소는 `vercel.json` 이 `index.en.html` · `index.zh.html` 로 보낸다 (`<head>` 의 제목·설명만 번역, 그림은 같음). `index.html` 이나 `i18n.js` 를 고치면 `python promo_site/tools_build_share_pages.py` 로 다시 만든다 (node 필요). 사이트에서 언어를 고르면 주소에 `?lang=` 이 붙어, 그 주소를 복사하면 그 언어 미리보기가 뜬다.
 - 스크린샷(`promo_site/assets/shot_*.png`)은 게임 화면을 그대로 캡처한 것 (1280x720).
 - 자리표시(TODO): 가격, 스토어·SNS·프레스 키트·문의 링크.
 
