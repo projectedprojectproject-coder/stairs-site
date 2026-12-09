@@ -1,10 +1,89 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/promo_site/", "permanent": false }
+    {
+      "source": "/",
+      "destination": "/promo_site/",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/promo_site/:f(index.html)?", "has": [{ "type": "query", "key": "lang", "value": "en" }], "destination": "/promo_site/page.en.html" },
-    { "source": "/promo_site/:f(index.html)?", "has": [{ "type": "query", "key": "lang", "value": "zh" }], "destination": "/promo_site/page.zh.html" },
-    { "source": "/promo_site/:f(index.html)?", "destination": "/promo_site/page.ko.html" }
+    {
+      "source": "/promo_site/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/promo_site/page.en.html"
+    },
+    {
+      "source": "/promo_site/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "zh"
+        }
+      ],
+      "destination": "/promo_site/page.zh.html"
+    },
+    {
+      "source": "/promo_site",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/promo_site/page.en.html"
+    },
+    {
+      "source": "/promo_site",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "zh"
+        }
+      ],
+      "destination": "/promo_site/page.zh.html"
+    },
+    {
+      "source": "/promo_site/index.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "en"
+        }
+      ],
+      "destination": "/promo_site/page.en.html"
+    },
+    {
+      "source": "/promo_site/index.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "zh"
+        }
+      ],
+      "destination": "/promo_site/page.zh.html"
+    },
+    {
+      "source": "/promo_site/",
+      "destination": "/promo_site/page.ko.html"
+    },
+    {
+      "source": "/promo_site",
+      "destination": "/promo_site/page.ko.html"
+    },
+    {
+      "source": "/promo_site/index.html",
+      "destination": "/promo_site/page.ko.html"
+    }
   ]
 }
