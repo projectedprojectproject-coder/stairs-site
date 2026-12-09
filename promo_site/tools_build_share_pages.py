@@ -1,10 +1,10 @@
 """언어별 공유 미리보기 페이지 만들기.
 
 링크 미리보기(카카오톡·디스코드·X 등)는 스크립트를 돌리지 않고 HTML의 <head>만 읽는다.
-그래서 index.html 을 본떠 index.en.html · index.zh.html 을 만들고 <head>의 제목·설명·og 태그만
-i18n.js 의 영어·중국어 글로 바꾼다. 본문은 그대로 (언어는 site.js 가 바꾼다). index.ko.html 은 index.html 그대로.
-Vercel(vercel.json 의 rewrites)이 /promo_site/?lang=en 은 index.en.html, ?lang=zh 는 index.zh.html, 그 밖은 index.ko.html 로 보낸다.
-(rewrites 는 같은 이름의 파일이 있으면 안 먹어서, 배포에서는 .vercelignore 로 index.html 을 뺀다)
+그래서 index.html 을 본떠 page.en.html · page.zh.html 을 만들고 <head>의 제목·설명·og 태그만
+i18n.js 의 영어·중국어 글로 바꾼다. 본문은 그대로 (언어는 site.js 가 바꾼다). page.ko.html 은 index.html 그대로.
+Vercel(vercel.json 의 rewrites)이 /promo_site/?lang=en 은 page.en.html, ?lang=zh 는 page.zh.html, 그 밖은 page.ko.html 로 보낸다.
+(rewrites 는 그 주소에 파일이 있으면 안 먹는다: 배포에서는 .vercelignore 로 index.html 을 빼고, 만든 파일 이름은 index.* 가 아니게 — Vercel 은 /promo_site/ 에 index.* 를 먼저 찾는다)
 
 index.html 이나 i18n.js 를 고친 뒤 다시 실행: 저장소 맨 위에서  python promo_site/tools_build_share_pages.py
 (i18n.js 를 읽는 데 node 가 필요하다)
@@ -31,8 +31,8 @@ def put(doc, pattern, value):
     return out
 
 
-io.open(os.path.join(HERE, 'index.ko.html'), 'w', encoding='utf-8', newline='\n').write(src)
-print('index.ko.html')
+io.open(os.path.join(HERE, 'page.ko.html'), 'w', encoding='utf-8', newline='\n').write(src)
+print('page.ko.html')
 
 for l in ['en', 'zh']:
     d = DICT[l]
@@ -49,5 +49,5 @@ for l in ['en', 'zh']:
     alts = ''.join('<meta property="og:locale:alternate" content="%s">\n' % LOCALE[o] for o in LOCALE if o != l)
     doc = re.sub(r'(?:<meta property="og:locale:alternate" content="[^"]*">\n)+', alts, doc, count=1)
     doc = doc.replace('<!-- 공유 미리보기', '<!-- 만든 파일: tools_build_share_pages.py 가 index.html 에서 만든다. 고치려면 index.html · i18n.js 를 고치고 다시 실행.\n     공유 미리보기', 1)
-    io.open(os.path.join(HERE, 'index.%s.html' % l), 'w', encoding='utf-8', newline='\n').write(doc)
-    print('index.%s.html' % l)
+    io.open(os.path.join(HERE, 'page.%s.html' % l), 'w', encoding='utf-8', newline='\n').write(doc)
+    print('page.%s.html' % l)

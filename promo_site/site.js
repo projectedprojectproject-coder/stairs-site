@@ -92,7 +92,7 @@
     });
     try { localStorage.setItem('stairs-lang', l); } catch (e) {}
   }
-  // 주소에 ?lang= 을 맞춰 둔다: 주소를 복사해 공유하면 그 언어의 미리보기(index.en.html · index.zh.html 의 og 태그)가 뜬다
+  // 주소에 ?lang= 을 맞춰 둔다: 주소를 복사해 공유하면 그 언어의 미리보기(page.en.html · page.zh.html 의 og 태그)가 뜬다
   function syncUrl(l) {
     if (!window.history || !history.replaceState) return;
     var s = location.search.replace(/([?&])lang=[^&]*&?/, '$1').replace(/[?&]$/, '');
@@ -100,7 +100,7 @@
     try { history.replaceState(null, '', location.pathname + s + location.hash); } catch (e) {}
   }
   var q = (location.search.match(/[?&]lang=(ko|en|zh)/) || [])[1];
-  var page = { en: 'en', 'zh-Hans': 'zh' }[document.documentElement.lang];   // index.en.html · index.zh.html 은 그 언어로 연다
+  var page = { en: 'en', 'zh-Hans': 'zh' }[document.documentElement.lang];   // page.en.html · page.zh.html 은 그 언어로 연다
   var saved = null; try { saved = localStorage.getItem('stairs-lang'); } catch (e) {}
   var nav = (navigator.language || '').toLowerCase();
   setLang(q || page || saved || (nav.indexOf('ko') === 0 ? 'ko' : nav.indexOf('zh') === 0 ? 'zh' : 'en'));
