@@ -257,3 +257,17 @@ kbd { display: inline-block; min-width: 2em; padding: .1em .45em; text-align: ce
 .media .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 3px solid #0d0e10; border-radius: 4px; box-shadow: 0 6px 0 rgba(0,0,0,.35); transition: transform .15s; }
 .media a.shot:hover img { transform: translateY(-3px); }
 .media .shot:first-child { grid-column: auto; }
+
+/* ---- 언어 고르기 ---- */
+.lang { display: flex; gap: 2px; padding: 2px; border: 1px solid #3b3f45; border-radius: 6px; background: #17181b; }
+.lang button { font: 700 .78rem var(--font); color: var(--muted); background: none; border: 0; border-radius: 4px; padding: .3em .55em; cursor: pointer; }
+.lang button:hover { color: var(--text); }
+.lang button[aria-pressed="true"] { background: var(--gray); color: #fff; }
+.nav .lang { margin-left: .4rem; }
+@media (max-width: 640px) { .nav .lang { margin-left: auto; } .nav .btn-sm { margin-left: .4rem; } .nav-logo span { display: none; } }
+
+/* 한국어는 로고 그림, 영어·중국어는 같은 꼴의 글자 판 */
+.logo-text { display: none; }
+html:not([lang="ko"]) .logo { display: none; }
+html:not([lang="ko"]) .logo-text { display: inline-block; padding: .25em .6em .3em; font: 900 clamp(2.1rem, 6vw, 3.6rem)/1.1 var(--font); color: #F0EEE8; background: #26272b; border: 3px solid #cfcfcf; outline: 3px solid #26272b; box-shadow: inset 0 0 0 3px #26272b, inset 0 0 0 5px #8f9196; letter-spacing: .02em; }
+html[lang="zh-Hans"] { --font: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Noto Sans KR", system-ui, sans-serif; }

@@ -43,8 +43,18 @@
     a.title = 'TODO: 주소 정해지면 바꾸기 (' + a.getAttribute('data-todo') + ')';
   });
 
-  // ---- 구조조정 한마디: demo_api/game.js 의 TAUNTS 에서 골라 옮긴 문장 (그대로) ----
-  var TAUNTS = [
+  // ---- 언어: 한국어(원본) · English · 中文 ----
+  // 고른 언어는 기억한다. ?lang=ko|en|zh 로 바로 열 수도 있다. 처음 오면 브라우저 언어(한국어·중국어, 그 밖은 영어)
+  var DICT = window.STAIRS_I18N || {};
+  var LANGS = ['ko', 'en', 'zh'], HTML_LANG = { ko: 'ko', en: 'en', zh: 'zh-Hans' };
+  var KO = { title: document.title, desc: (document.querySelector('meta[name=description]') || {}).content };
+  var nodes = [].slice.call(document.querySelectorAll('[data-i18n]'));
+  nodes.forEach(function (el) { el._ko = el.innerHTML; });
+  var attrNodes = [].slice.call(document.querySelectorAll('[data-i18n-alt],[data-i18n-title]'));
+  attrNodes.forEach(function (el) { el._koAlt = el.getAttribute('alt'); el._koTitle = el.getAttribute('title'); });
+
+  // 구조조정 한마디: 한국어는 demo_api/game.js 의 TAUNTS 에서 골라 옮긴 문장 (그대로), 영어·중국어는 그 번역
+  var TAUNTS_KO = [
     '수고하셨어요. 짐은 박스에 담아 두시면 돼요',
     '이 정도면 인사팀도 할 말이 없겠네요',
     '사원증은 1층 안내데스크에 반납해 주세요',
@@ -54,15 +64,50 @@
     '다시 하시게요? 의지 하나는 인정할게요',
     '괜찮아요, 다들 처음엔 그래요. 대부분은요',
   ];
-  var box = document.querySelector('.taunt'), line = document.getElementById('taunt');
+  var lang = 'ko', taunts = TAUNTS_KO, ti = 0;
+  var line = document.getElementById('taunt');
+
+  function setLang(l) {
+    if (LANGS.indexOf(l) < 0) l = 'ko';
+    lang = l;
+    var d = l === 'ko' ? null : (DICT[l] || {});
+    document.documentElement.lang = HTML_LANG[l];
+    nodes.forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      el.innerHTML = d && d[k] != null ? d[k] : el._ko;
+    });
+    attrNodes.forEach(function (el) {
+      var ka = el.getAttribute('data-i18n-alt'), kt = el.getAttribute('data-i18n-title');
+      if (ka) el.setAttribute('alt', d && d[ka] != null ? d[ka] : el._koAlt);
+      if (kt) el.setAttribute('title', d && d[kt] != null ? d[kt] : el._koTitle);
+    });
+    document.title = d && d['meta.title'] ? d['meta.title'] : KO.title;
+    var md = document.querySelector('meta[name=description]');
+    if (md) md.setAttribute('content', d && d['meta.desc'] ? d['meta.desc'] : KO.desc);
+    taunts = d && d.taunts ? d.taunts : TAUNTS_KO;
+    if (line) line.textContent = taunts[ti % taunts.length];
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false');
+    });
+    try { localStorage.setItem('stairs-lang', l); } catch (e) {}
+  }
+  var q = (location.search.match(/[?&]lang=(ko|en|zh)/) || [])[1];
+  var saved = null; try { saved = localStorage.getItem('stairs-lang'); } catch (e) {}
+  var nav = (navigator.language || '').toLowerCase();
+  setLang(q || saved || (nav.indexOf('ko') === 0 ? 'ko' : nav.indexOf('zh') === 0 ? 'zh' : 'en'));
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+  });
+
+  // ---- 구조조정 한마디 돌리기 ----
+  var box = document.querySelector('.taunt');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (box && line && !reduce) {
-    var i = 0;
     setInterval(function () {
       box.classList.add('fade');
       setTimeout(function () {
-        i = (i + 1) % TAUNTS.length;
-        line.textContent = TAUNTS[i];
+        ti = (ti + 1) % taunts.length;
+        line.textContent = taunts[ti];
         box.classList.remove('fade');
       }, 350);
     }, 3600);

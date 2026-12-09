@@ -1,10 +1,10 @@
-# 승급의 계단 — 홍보 사이트
+# 승급의 계단 (Stairs of Promotion · 升职阶梯) — 홍보 사이트
 
 게임 **승급의 계단** 홍보 사이트와 웹 게임입니다. 빌드 과정 없는 정적 사이트로, Vercel에 그대로 올립니다.
 
 | 폴더 | 내용 |
 |---|---|
-| `promo_site/` | 홍보 사이트 (`index.html`, `style.css`, `site.js`, `assets/`) |
+| `promo_site/` | 홍보 사이트 (`index.html`, `style.css`, `site.js`, `i18n.js`, `assets/`). 한국어 · English · 中文 — 오른쪽 위에서 고르거나 `?lang=ko|en|zh` |
 | `demo_api/` | 웹 게임. 사이트의 체험판은 `demo_api/index.html?trial=20` 을 페이지 안에 띄운다 |
 | `vercel.json` | 주소 `/` 로 들어오면 `/promo_site/` 로 보낸다 |
 
