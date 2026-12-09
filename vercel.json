@@ -1,9 +1,8 @@
 {
-  "redirects": [
-    { "source": "/", "destination": "/promo_site/", "permanent": false }
-  ],
-  "rewrites": [
-    { "source": "/promo_site/", "has": [{ "type": "query", "key": "lang", "value": "en" }], "destination": "/promo_site/index.en.html" },
-    { "source": "/promo_site/", "has": [{ "type": "query", "key": "lang", "value": "zh" }], "destination": "/promo_site/index.zh.html" }
+  "routes": [
+    { "src": "^/$", "status": 307, "headers": { "Location": "/promo_site/" } },
+    { "src": "^/promo_site/(index\.html)?$", "has": [{ "type": "query", "key": "lang", "value": "en" }], "dest": "/promo_site/index.en.html" },
+    { "src": "^/promo_site/(index\.html)?$", "has": [{ "type": "query", "key": "lang", "value": "zh" }], "dest": "/promo_site/index.zh.html" },
+    { "handle": "filesystem" }
   ]
 }
