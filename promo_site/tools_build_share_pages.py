@@ -31,8 +31,7 @@ def put(doc, pattern, value):
     return out
 
 
-io.open(os.path.join(HERE, 'index.ko.html'), 'w', encoding='utf-8', newline='
-').write(src)
+io.open(os.path.join(HERE, 'index.ko.html'), 'w', encoding='utf-8', newline='\n').write(src)
 print('index.ko.html')
 
 for l in ['en', 'zh']:
