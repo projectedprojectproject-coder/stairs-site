@@ -1169,8 +1169,13 @@ function getButtons() {
         btn('help', '조작법', 100, 84, 120, 14, openHelp),
         btn('settings', '설정', 100, 102, 120, 14, openSettings),
         btn('main', '메인으로', 100, 120, 120, 14, function () { log('quit to title'); toTitle(); }),
-      ];
+      ].filter(function (b) { return !(TRIAL && b.id === 'main'); });   // 체험판: 타이틀·로비(다른 모드)로 나가지 않는다
     case 'result':
+      if (TRIAL) return [   // 체험판: 로비로 가는 버튼 없이 다시 하기 · 기록 공유만 (가운데로)
+        Object.assign(btn('again', result && result.kind === 'promote' ? '1층부터 다시' : '다시 하기', 96, 155, 62, 16, function () { startNormal(); }, 8), { tone: 'red' }),
+        btn('share', '기록 공유', 162, 155, 62, 16, shareResult, 8),
+        Object.assign(btn('settings', '', 298, 4, 18, 18, openSettings), { icon: 'gear' }),
+      ];
       return [
         Object.assign(btn('again', result && result.kind === 'promote' ? '1층부터 다시' : '다시 하기', 63, 155, 62, 16, function () { if (!result || result.mode === 'normal') startNormal(); else startRun(result.mode); }, 8), { tone: 'red' }),   // 05-5 요소 5
         btn('share', '기록 공유', 129, 155, 62, 16, shareResult, 8),                                                                                     // 요소 2
@@ -1204,7 +1209,7 @@ window.addEventListener('keydown', function (e) {
     if (screen === 'play') { screen = 'pause'; focus = 0; return; }
     if (screen === 'pause') { screen = 'play'; focus = 0; return; }
     if (screen === 'lobby') { toTitle(); return; }
-    if (screen === 'result') { screen = 'lobby'; focus = 0; return; }
+    if (screen === 'result') { if (!TRIAL) { screen = 'lobby'; focus = 0; } return; }   // 체험판: 로비로 가지 않는다
     return;
   }
   if (!menuMode()) {
