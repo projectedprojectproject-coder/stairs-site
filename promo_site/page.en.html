@@ -44,7 +44,11 @@
 
 <main>
 
+<!-- 뒤: 게임 화면 슬라이드쇼, 주인공 위: 게임 오버 한마디 (stage.js) -->
+<div class="slides" id="slides" aria-hidden="true"></div>
+
 <section class="sec final">
+  <p class="quote" id="quote"></p>
   <span class="spr" style="background-image:url(assets/player_0_idle.png);--w:42;--h:101;--n:4;--fps:3;--s:1.2"></span>
   <h2 data-i18n="final.h2">D-30. 오늘도 출근하시죠.</h2>
   <a class="btn btn-red btn-lg" href="https://stairs-of-promotion.itch.io/stairs-of-promotion" target="_blank" rel="noopener" data-i18n="final.cta">▶ 업무 시작</a>
@@ -64,6 +68,7 @@
 
 <script src="i18n.js"></script>
 <script src="site.js"></script>
+<script src="stage.js"></script>
 <script src="music.js"></script>
 </body>
 </html>

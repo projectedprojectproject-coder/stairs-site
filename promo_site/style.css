@@ -14,7 +14,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.65; -webkit-text-size-adjust: 100%; }
-main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+main { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; }
 a { color: inherit; }
 h1, h2, h3 { line-height: 1.25; margin: 0; }
 h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); text-align: center; margin-bottom: .6rem; }
@@ -58,14 +58,22 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); text-align: center; margin-bottom: .
 
 /* ---- D-30 ---- */
 .sec { max-width: var(--max); margin: 0 auto; padding: 5rem 1.25rem; }
-.final { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem; padding-bottom: 6rem; }
+.slides { position: absolute; inset: 0; overflow: hidden; opacity: .3; }
+.slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 3s ease-in-out; }
+.slides img.show { opacity: 1; }
+.final { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem; padding-bottom: 6rem; }
 .final h2 { margin: 0; }
+.final h2, .quote { text-shadow: 0 1px 3px var(--bg), 0 0 12px var(--bg); }
+/* 두 줄 자리를 늘 비워 두어, 말 길이가 달라도 아래가 움직이지 않는다 */
+.quote { display: flex; align-items: flex-end; justify-content: center; min-height: 3.1em; max-width: 34em; margin: 0; font-size: 1.1rem; font-weight: 700; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; transition: opacity .4s; }
+.quote.gray { color: var(--muted); }
+.quote.out { opacity: 0; }
 
 /* ---- 바닥글 ---- */
 .foot { border-top: 1px solid #34373c; padding: 2rem 1.25rem calc(2rem + env(safe-area-inset-bottom)); text-align: center; color: var(--muted); font-size: .9rem; }
 .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem; margin-bottom: .8rem; }
 .foot-links a { text-decoration: none; }
 
-@media (max-width: 640px) { .sec { padding: 3.5rem 1rem; } }
-@media (prefers-reduced-motion: reduce) { .spr { animation: none; } }
+@media (max-width: 640px) { .sec { padding: 3.5rem 1rem; } .quote { min-height: 4.6em; } }
+@media (prefers-reduced-motion: reduce) { .spr { animation: none; } .slides img, .quote { transition: none; } }
 html[lang="zh-Hans"] { --font: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Noto Sans KR", system-ui, sans-serif; }
