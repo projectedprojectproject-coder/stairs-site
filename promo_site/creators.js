@@ -37,6 +37,7 @@
   }
   function translate(d) {   // 비어 있는 언어 칸을 번역으로 채운다 (이름은 그대로 둔다)
     d.creators.forEach(function (c) {
+      if (c.texts.ko && c.texts.ko.words) c.texts.ko.words = c.texts.ko.words.replace('필요헸습니다', '필요했습니다');   // 저장된 글의 오타
       ['role', 'words'].forEach(function (f) {
         var src = LANGS.map(function (l) { return (c.texts[l] || {})[f]; }).filter(Boolean);
         TR.forEach(function (t) {
