@@ -41,6 +41,7 @@
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false');
     });
+    document.querySelectorAll('a[data-demo]').forEach(function (a) { a.setAttribute('href', 'demo/?lang=' + l); });   // 체험판도 같은 언어로
     try { localStorage.setItem('stairs-lang', l); } catch (e) {}
   }
   // 주소에 ?lang= 을 맞춰 둔다: 주소를 복사해 공유하면 그 언어의 미리보기(page.en.html · page.zh.html 의 og 태그)가 뜬다
