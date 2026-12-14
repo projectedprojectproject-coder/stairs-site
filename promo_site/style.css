@@ -113,6 +113,33 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); text-align: center; margin-bottom: .
 .key h3 { margin-bottom: .8rem; }
 .key form { display: grid; gap: .7rem; }
 
+/* ---- 피드백 벽 (feedback/): 포스트잇 ---- */
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.8rem 1.5rem; margin: 0; padding: 2rem 1.6rem; list-style: none; border: 6px solid #3b3f45; border-radius: 6px; background: #2a2c30 repeating-linear-gradient(90deg, transparent 0 118px, rgba(0,0,0,.22) 118px 120px); }
+.note { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 220px; padding: 1.7rem 1.1rem .8rem; color: #2a2a26; background: var(--c); transform: rotate(var(--r, 0deg)); box-shadow: 4px 5px 0 rgba(0,0,0,.35); }
+.note::before { content: ""; position: absolute; top: -10px; left: 50%; width: 74px; height: 20px; margin-left: -37px; background: rgba(232,230,223,.42); }   /* 테이프 */
+.c0 { --c: #F2DD7C; } .c1 { --c: #F0B3B0; } .c2 { --c: #AFCBE6; } .c3 { --c: #C3D29A; }
+.note .say { flex: 1; margin: 0; white-space: pre-line; overflow-wrap: anywhere; word-break: keep-all; }
+.note .by { display: flex; justify-content: space-between; gap: .6rem; margin: .8rem 0 0; color: #55534a; font-size: .85rem; }
+.note .by span { min-width: 0; font-weight: 700; overflow-wrap: anywhere; } .note .by time { flex: none; }
+.note.fresh { animation: stick .35s ease-out; }
+@keyframes stick { from { opacity: 0; transform: translateY(-40px) rotate(-8deg) scale(1.15); } }
+.pad form { display: flex; flex-direction: column; flex: 1; gap: .4rem; }
+.pad textarea, .pad input { width: 100%; padding: .2em 0; color: inherit; background: none; border: 0; border-bottom: 2px dashed rgba(0,0,0,.3); border-radius: 0; font: 400 16px/1.6 var(--font); }
+.pad textarea { flex: 1; min-height: 7em; resize: none; }
+.pad ::placeholder { color: #55534a; opacity: 1; }
+.pad textarea:focus, .pad input:focus { outline: 0; border-bottom: 2px solid #1E1F22; }
+.pad-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; }
+.dots { display: flex; gap: 6px; }
+.dot { width: 24px; height: 24px; padding: 0; background: var(--c); border: 2px solid rgba(0,0,0,.35); border-radius: 3px; cursor: pointer; }
+.dot[aria-pressed="true"] { border-color: #1E1F22; box-shadow: 0 0 0 2px #1E1F22; }
+.left { color: #55534a; font-size: .8rem; }
+.stick { margin-left: auto; padding: .45em 1em; color: #fff; background: var(--red); border: 0; border-radius: 4px; font: 700 .95rem var(--font); cursor: pointer; }
+.stick:hover { background: #b44747; } .stick:disabled { opacity: .55; cursor: default; }
+.note-msg { margin: 0; font-size: .88rem; font-weight: 700; } .note-msg:empty { display: none; }
+.wall-info { margin: 1.2rem 0 0; text-align: center; color: var(--muted); } .wall-info:empty { display: none; }
+.wall-info + .btn { display: block; margin: 1.4rem auto 0; } .wall-info + .btn[hidden] { display: none; }
+.fb-note { margin: 1.4rem 0 0; text-align: center; color: var(--muted); font-size: .9rem; word-break: keep-all; text-wrap: balance; }
+
 /* ---- D-30 ---- */
 .sec { max-width: var(--max); margin: 0 auto; padding: 5rem 1.25rem; }
 .slides { position: absolute; inset: 0; overflow: hidden; opacity: .3; }
@@ -163,6 +190,7 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); text-align: center; margin-bottom: .
 /* 좁은 휴대폰: 페이지 링크는 막대 둘째 줄로 */
 @media (max-width: 560px) { .nav { flex-wrap: wrap; row-gap: 0; } .links { order: 9; width: 100%; justify-content: center; margin: 0; } .links a { padding: .35em .65em; } }
 @media (max-width: 640px) { .sec { padding: 3.5rem 1rem; } .quote { min-height: 5.6em; } }
+@media (max-width: 400px) { .links { gap: 0; } .links a { padding: .35em .45em; font-size: .86rem; } .wall { padding: 1.6rem .9rem; } }
 @media (max-width: 360px) { .final h2 { font-size: 7vw; } }
 /* 손가락으로 누르는 화면: 누를 것은 모두 44px 이상 */
 @media (pointer: coarse) {
@@ -175,6 +203,7 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); text-align: center; margin-bottom: .
   .foot { padding-top: 1rem; }
   .foot-links { gap: 0 1.4rem; margin-bottom: .2rem; }
   .foot-links a { display: inline-flex; align-items: center; gap: .3em; min-width: 44px; min-height: 44px; justify-content: center; }
+  .dot { width: 44px; height: 44px; } .stick { min-height: 44px; } .left { order: 9; }
   .btn, .mute, .lang button { -webkit-tap-highlight-color: transparent; }
 }
 /* 휴대폰을 가로로: 주인공을 왼쪽에 두어 단추까지 한 화면에 */
@@ -186,5 +215,5 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); text-align: center; margin-bottom: .
   .cta { grid-area: 3 / 3; align-self: start; flex-wrap: nowrap; gap: .7rem; }
   .final .btn { font-size: 1.05rem; padding: .6em 1.5em; }
 }
-@media (prefers-reduced-motion: reduce) { .spr { animation: none; } .slides img, .quote { transition: none; } .quote em { animation: none; } .cta .btn-red:hover { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .spr, .note.fresh { animation: none; } .slides img, .quote { transition: none; } .quote em { animation: none; } .cta .btn-red:hover { animation: none; } }
 html[lang="zh-Hans"] { --font: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Noto Sans KR", system-ui, sans-serif; }

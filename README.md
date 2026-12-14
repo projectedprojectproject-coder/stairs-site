@@ -28,3 +28,7 @@ python -m http.server 8805
 ## 사람 클릭 수 (Supabase)
 
 `promo_site/clicks.js` 가 첫 화면 · Agents · Creators 에서 사람이 누른 횟수만 Supabase 프로젝트 `stairs-site` 에 더한다 (체험판 안에서 누른 것은 세지 않는다). 표 만들기는 `promo_site/tools_clicks.sql`. 보는 곳: Supabase > Table Editor 의 `human_click_total` (전체) 와 `human_clicks` (날짜별, 한국 시각). `clicks.js` 안의 열쇠는 공개용이라 더하기만 된다.
+
+## 피드백 벽 (Supabase)
+
+`/feedback/` 의 포스트잇은 Supabase 프로젝트 `stairs-site` 의 `feedback_notes` 에 있고, 붙이면 바로 모두에게 보인다. 가리려면 Table Editor 에서 그 줄의 `hidden` 을 켠다. 한 장 200자, 링크 금지, 한 사람이 10분에 3장까지. 표와 규칙은 `promo_site/tools_feedback.sql`, 페이지는 `tools_build_feedback.py` 로 만든다.

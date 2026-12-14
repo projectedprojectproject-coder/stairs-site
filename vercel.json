@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/feedback",
+      "destination": "/feedback/",
+      "permanent": false
+    },
+    {
       "source": "/creators",
       "destination": "/creators/",
       "permanent": false
@@ -37,6 +42,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/feedback/",
+      "destination": "/promo_site/feedback/index.html"
+    },
     {
       "source": "/creators/",
       "destination": "/promo_site/creators/index.html"

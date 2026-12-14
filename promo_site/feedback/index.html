@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko" data-meta="feedback">
+<!-- 만든 파일: tools_build_feedback.py. 고치려면 그 스크립트를 고치고 다시 실행 -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>피드백 — 승급의 계단</title>
+<meta name="description" content="승급의 계단에 하고 싶은 말을 포스트잇으로 남겨 주세요.">
+<meta name="theme-color" content="#1E1F22">
+<link rel="canonical" href="https://idontwanttoclockin.vercel.app/feedback/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://idontwanttoclockin.vercel.app/feedback/">
+<meta property="og:title" content="승급의 계단 · Stairs of Promotion — Feedback">
+<meta property="og:description" content="승급의 계단에 하고 싶은 말을 포스트잇으로 남겨 주세요.">
+<meta property="og:image" content="https://idontwanttoclockin.vercel.app/assets/story_2_notice.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon-192.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="sub feedback">
+
+<header class="nav">
+  <nav class="links">
+    <a href="../" data-page="" data-i18n="nav.home">홈</a>
+    <a href="../demo/" data-page="demo/" data-i18n="nav.demo">체험판</a>
+    <a href="../agents/" data-page="agents/" data-i18n="nav.agents">에이전트</a>
+    <a href="../creators/" data-page="creators/" data-i18n="nav.creators">만든 사람들</a>
+    <a href="../feedback/" data-page="feedback/" aria-current="page" data-i18n="nav.feedback">피드백</a>
+  </nav>
+  <!-- 배경 음악 켜기 · 끄기 (music.js) -->
+  <button class="mute" id="mute" type="button" aria-pressed="false" title="음악 켜기 / 끄기" data-i18n-title="music">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M1 6h3V5h1V4h1V3h1V2h1v12H7v-1H6v-1H5v-1H4v-1H1z"/><path class="on" d="M10 6h1v4h-1zM12 4h1v8h-1zM14 2h1v12h-1z"/><path class="off" d="M10 5h1v1h1v1h1V6h1V5h1v1h-1v1h-1v2h1v1h1v1h-1v-1h-1V9h-1v1h-1v1h-1v-1h1V9h1V7h-1V6h-1z"/></svg>
+  </button>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="ko" lang="ko">한국어</button>
+    <button type="button" data-lang="en" lang="en">EN</button>
+    <button type="button" data-lang="zh" lang="zh-Hans">中文</button>
+  </div>
+</header>
+
+<main>
+<section class="sec">
+  <h2 data-i18n="fb.h2">한마디 붙이고 가세요</h2>
+  <p class="lead" data-i18n="fb.lead">칭찬도 항의도 포스트잇 한 장이면 됩니다. 붙이면 바로 모두에게 보입니다.</p>
+  <ul class="wall" id="wall"></ul>
+  <p class="fb-note" data-i18n="fb.note">연락처 같은 개인 정보는 적지 마세요. 답장이 필요하면 <a href="mailto:stairsofpromotion@gmail.com">메일</a>로 보내 주세요.</p>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-links">
+    <a href="https://stairs-of-promotion.itch.io/stairs-of-promotion" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M2 1h12v1h-12zM1 2h14v1h-14zM0 3h16v1h-16zM0 4h16v1h-16zM0 5h3v1h-3zM4 5h3v1h-3zM9 5h3v1h-3zM13 5h3v1h-3zM1 6h1v1h-1zM5 6h2v1h-2zM9 6h2v1h-2zM14 6h1v1h-1zM1 7h14v1h-14zM1 8h4v1h-4zM11 8h4v1h-4zM1 9h3v1h-3zM6 9h1v1h-1zM9 9h1v1h-1zM12 9h3v1h-3zM1 10h3v1h-3zM5 10h2v1h-2zM9 10h2v1h-2zM12 10h3v1h-3zM1 11h3v1h-3zM12 11h3v1h-3zM1 12h2v1h-2zM6 12h4v1h-4zM13 12h2v1h-2zM1 13h2v1h-2zM5 13h6v1h-6zM13 13h2v1h-2zM1 14h14v1h-14zM2 15h4v1h-4zM10 15h4v1h-4z"/></svg>itch.io</a>
+    <a href="https://www.instagram.com/stairsofpromotion" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M3 1h10v1h-10zM2 2h12v1h-12zM1 3h3v1h-3zM12 3h3v1h-3zM1 4h2v1h-2zM11 4h1v1h-1zM13 4h2v1h-2zM1 5h2v1h-2zM6 5h4v1h-4zM13 5h2v1h-2zM1 6h2v1h-2zM5 6h6v1h-6zM13 6h2v1h-2zM1 7h2v1h-2zM5 7h2v1h-2zM9 7h2v1h-2zM13 7h2v1h-2zM1 8h2v1h-2zM5 8h2v1h-2zM9 8h2v1h-2zM13 8h2v1h-2zM1 9h2v1h-2zM5 9h6v1h-6zM13 9h2v1h-2zM1 10h2v1h-2zM6 10h4v1h-4zM13 10h2v1h-2zM1 11h2v1h-2zM13 11h2v1h-2zM1 12h3v1h-3zM12 12h3v1h-3zM2 13h12v1h-12zM3 14h10v1h-10z"/></svg>Instagram</a>
+    <a href="mailto:stairsofpromotion@gmail.com" title="stairsofpromotion@gmail.com"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M1 2h14v1h-14zM0 3h16v1h-16zM0 4h4v1h-4zM12 4h4v1h-4zM0 5h2v1h-2zM3 5h2v1h-2zM11 5h2v1h-2zM14 5h2v1h-2zM0 6h2v1h-2zM4 6h2v1h-2zM10 6h2v1h-2zM14 6h2v1h-2zM0 7h2v1h-2zM5 7h2v1h-2zM9 7h2v1h-2zM14 7h2v1h-2zM0 8h2v1h-2zM6 8h4v1h-4zM14 8h2v1h-2zM0 9h2v1h-2zM7 9h2v1h-2zM14 9h2v1h-2zM0 10h2v1h-2zM14 10h2v1h-2zM0 11h2v1h-2zM14 11h2v1h-2zM0 12h16v1h-16zM1 13h14v1h-14z"/></svg><span data-i18n="foot.contact">문의</span></a>
+  </div>
+</footer>
+
+<script src="../i18n.js"></script>
+<script src="../site.js"></script>
+<script src="../feedback.js"></script>
+<script src="../music.js"></script>
+<script src="../clicks.js"></script>
+</body>
+</html>
