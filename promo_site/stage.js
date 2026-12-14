@@ -21,7 +21,7 @@
   }
   if (box) slide(0);
 
-  // ---- 한마디: 한국어는 게임(demo_api/game.js 의 TAUNTS) 그대로, 영어 · 중국어는 그 번역. 10초마다 바뀐다. *별표* 사이만 빨간 글씨 ----
+  // ---- 한마디: 한국어는 게임(demo_api/game.js 의 TAUNTS) 그대로, 영어 · 중국어는 그 번역. 10초마다 바뀐다. *별표* 사이만 빨간 글씨 (조금씩 떨린다) ----
   var QUOTES = [
     { ko: '이 정도면 인사팀도 할 말이 없겠네요', en: 'At this point, even HR has nothing to say.', zh: '这样一来，连人事部都无话可说了。' },
     { ko: '다음 분기에는 좀 더 기대해 볼게요', en: 'We\'ll expect a little more next quarter.', zh: '下个季度再对你多期待一点吧。' },
@@ -42,7 +42,7 @@
     { ko: '커피는 받아먹으라고 날라오는거지, 받아 쳐 드시면 예의가 아니죠', en: 'The coffee flies over for you to drink. Swatting it away is just rude.', zh: '咖啡飞过来是让你喝的，一把打掉可就没礼貌了。' },
     { ko: '파쇄기가 필요하면 당신을 불러야겠어요, 하지만 파쇄기가 *당신보다 효율적이네요*', en: 'If we need a shredder, we\'ll call you. Though *the shredder is more efficient*.', zh: '需要碎纸机的话就叫你吧，不过*碎纸机比你有效率*。' },
     { ko: '힘들어요? *어쩌라고요*', en: 'Tired? And *what am I supposed to do about it?*', zh: '累吗？*那又怎样？*' },
-    { ko: '*우물바닥*에 기면서 하늘을 나는 꿈을 꾼다고요?', en: 'Crawling at the *bottom of a well*, dreaming of flying?', zh: '在*井底*爬着，还做着飞上天的梦？' },
+    { ko: '우물바닥에 기면서 하늘을 나는 꿈을 꾼다고요?', en: 'Crawling at the bottom of a well, dreaming of flying?', zh: '在井底爬着，还做着飞上天的梦？' },
     { ko: '당신같은 사람은 평범해요. *차고 넘치죠.*', en: 'People like you are ordinary. *We have plenty to spare.*', zh: '你这样的人很普通，*到处都是*。' },
     { ko: '저희는 인재를 원한거지 *인간 재앙*을 원하는게 아니라고요', en: 'We wanted human resources, not a *human disaster*.', zh: '我们要的是人才，不是*人祸*。' },
     // 게임에 없는, 사이트에만 넣은 한마디 (색은 말한 사람마다: 회색, 노랑)

@@ -69,6 +69,16 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); text-align: center; margin-bottom: .
 .quote.gray { color: var(--muted); }
 .quote.yellow { color: var(--amber); }
 .quote em { font-style: normal; color: #F26D6D; }   /* 단추의 빨강보다 밝게: 어두운 배경에서 읽히도록 */
+/* 빨간 낱말은 조금씩 떨린다. left·top 이라 줄바꿈과 둘레 글자는 그대로 */
+.quote em { position: relative; animation: shake .32s linear infinite; }
+@keyframes shake {
+  0%, 100% { left: 0; top: 0; }
+  15% { left: -.045em; top: .03em; }
+  30% { left: .04em; top: -.035em; }
+  45% { left: -.03em; top: -.03em; }
+  60% { left: .045em; top: .035em; }
+  80% { left: -.035em; top: .02em; }
+}
 .quote.out { opacity: 0; }
 
 /* ---- 바닥글 ---- */
@@ -98,5 +108,5 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); text-align: center; margin-bottom: .
   .final h2 { grid-area: 2 / 3; align-self: end; font-size: clamp(1.4rem, 3.6vw, 1.9rem); }
   .final .btn { grid-area: 3 / 3; align-self: start; justify-self: center; font-size: 1.05rem; padding: .6em 1.5em; }
 }
-@media (prefers-reduced-motion: reduce) { .spr { animation: none; } .slides img, .quote { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .spr { animation: none; } .slides img, .quote { transition: none; } .quote em { animation: none; } }
 html[lang="zh-Hans"] { --font: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Noto Sans KR", system-ui, sans-serif; }
