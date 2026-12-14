@@ -4,7 +4,7 @@
  */
 (function () {
   'use strict';
-  var SRC = 'assets/office_beat.mp3', VOLUME = 0.55;
+  var SRC = new URL('assets/office_beat.mp3', document.currentScript.src).href, VOLUME = 0.55;
   var LEAD = 1, LOOP = 16 * 4 * 60 / 76;   // 파일 앞뒤 1초는 이음매용 덧댐, 한 바퀴는 76 BPM 16마디
   var Ctx = window.AudioContext || window.webkitAudioContext;
 

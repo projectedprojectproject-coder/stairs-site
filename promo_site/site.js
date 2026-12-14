@@ -1,6 +1,8 @@
 /* 승급의 계단 홍보 사이트 — 작은 스크립트 (없어도 페이지는 보인다) */
 (function () {
   'use strict';
+  var ROOT = new URL('.', document.currentScript.src).href;   // 사이트 맨 위 (agents/ 같은 아래 페이지에서도)
+  var META = document.documentElement.getAttribute('data-meta') || 'meta';   // 탭 제목 · 설명 열쇠 (페이지마다)
 
   // 자리표시 링크는 눌러도 페이지 맨 위로 튀지 않게
   document.querySelectorAll('a[data-todo]').forEach(function (a) {
@@ -13,7 +15,7 @@
   var DICT = window.STAIRS_I18N || {};
   var LANGS = ['ko', 'en', 'zh'], HTML_LANG = { ko: 'ko', en: 'en', zh: 'zh-Hans' };
   var KOM = DICT.ko || {};   // 탭 제목·설명의 한국어 (i18n.js) — 영어·중국어 공유 페이지에서 한국어로 바꿀 때도 맞게
-  var KO = { title: KOM['meta.title'] || document.title, desc: KOM['meta.desc'] || (document.querySelector('meta[name=description]') || {}).content };
+  var KO = { title: KOM[META + '.title'] || document.title, desc: KOM[META + '.desc'] || (document.querySelector('meta[name=description]') || {}).content };
   var nodes = [].slice.call(document.querySelectorAll('[data-i18n]'));
   nodes.forEach(function (el) { el._ko = el.innerHTML; });
   var attrNodes = [].slice.call(document.querySelectorAll('[data-i18n-alt],[data-i18n-title]'));
@@ -35,13 +37,13 @@
       if (ka) el.setAttribute('alt', d && d[ka] != null ? d[ka] : el._koAlt);
       if (kt) el.setAttribute('title', d && d[kt] != null ? d[kt] : el._koTitle);
     });
-    document.title = d && d['meta.title'] ? d['meta.title'] : KO.title;
+    document.title = d && d[META + '.title'] ? d[META + '.title'] : KO.title;
     var md = document.querySelector('meta[name=description]');
-    if (md) md.setAttribute('content', d && d['meta.desc'] ? d['meta.desc'] : KO.desc);
+    if (md) md.setAttribute('content', d && d[META + '.desc'] ? d[META + '.desc'] : KO.desc);
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false');
     });
-    document.querySelectorAll('a[data-demo]').forEach(function (a) { a.setAttribute('href', 'demo/?lang=' + l); });   // 체험판도 같은 언어로
+    document.querySelectorAll('a[data-page]').forEach(function (a) { a.setAttribute('href', ROOT + a.getAttribute('data-page') + '?lang=' + l); });   // 다른 페이지도 같은 언어로
     try { localStorage.setItem('stairs-lang', l); } catch (e) {}
   }
   // 주소에 ?lang= 을 맞춰 둔다: 주소를 복사해 공유하면 그 언어의 미리보기(page.en.html · page.zh.html 의 og 태그)가 뜬다
