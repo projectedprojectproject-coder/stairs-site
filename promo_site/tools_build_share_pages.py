@@ -3,8 +3,8 @@
 링크 미리보기(카카오톡·디스코드·X 등)는 스크립트를 돌리지 않고 HTML의 <head>만 읽는다.
 그래서 index.html 을 본떠 page.en.html · page.zh.html 을 만들고 <head>의 제목·설명·og 태그만
 i18n.js 의 영어·중국어 글로 바꾼다. 본문은 그대로 (언어는 site.js 가 바꾼다). page.ko.html 은 index.html 그대로.
-Vercel(vercel.json 의 rewrites)이 /promo_site/?lang=en 은 page.en.html, ?lang=zh 는 page.zh.html, 그 밖은 page.ko.html 로 보낸다.
-(rewrites 는 그 주소에 파일이 있으면 안 먹는다: 배포에서는 .vercelignore 로 index.html 을 빼고, 만든 파일 이름은 index.* 가 아니게 — Vercel 은 /promo_site/ 에 index.* 를 먼저 찾는다)
+Vercel(vercel.json 의 rewrites)이 /?lang=en 은 page.en.html, ?lang=zh 는 page.zh.html, 그 밖은 page.ko.html 로 보낸다.
+(rewrites 는 그 주소에 파일이 있으면 안 먹는다: 배포에서는 .vercelignore 로 index.html 을 빼고, 만든 파일 이름은 index.* 가 아니게 — Vercel 은 폴더 주소에 index.* 를 먼저 찾는다)
 
 index.html 이나 i18n.js 를 고친 뒤 다시 실행: 저장소 맨 위에서  python promo_site/tools_build_share_pages.py
 (i18n.js 를 읽는 데 node 가 필요하다)
@@ -12,7 +12,7 @@ index.html 이나 i18n.js 를 고친 뒤 다시 실행: 저장소 맨 위에서 
 import html, io, json, os, re, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SITE = 'https://idontwanttoclockin.vercel.app/promo_site/'
+SITE = 'https://idontwanttoclockin.vercel.app/'
 LOCALE = {'ko': 'ko_KR', 'en': 'en_US', 'zh': 'zh_CN'}
 HTML_LANG = {'en': 'en', 'zh': 'zh-Hans'}
 
