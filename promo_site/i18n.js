@@ -53,7 +53,6 @@ window.STAIRS_I18N = {
     'final.h2': "D-30. Time to clock in.",
     'final.cta': "▶ Start work",
     'demo': "Play the demo",
-    'foot.sns': "Social",
     'foot.contact': "Contact",
   },
   zh: {
@@ -98,7 +97,6 @@ window.STAIRS_I18N = {
     'final.h2': "D-30。今天也去上班吧。",
     'final.cta': "▶ 开始工作",
     'demo': "试玩",
-    'foot.sns': "社交媒体",
     'foot.contact': "联系",
   },
 };
