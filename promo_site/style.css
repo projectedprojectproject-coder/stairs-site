@@ -271,3 +271,7 @@ kbd { display: inline-block; min-width: 2em; padding: .1em .45em; text-align: ce
 html:not([lang="ko"]) .logo { display: none; }
 html:not([lang="ko"]) .logo-text { display: inline-block; padding: .25em .6em .3em; font: 900 clamp(2.1rem, 6vw, 3.6rem)/1.1 var(--font); color: #F0EEE8; background: #26272b; border: 3px solid #cfcfcf; outline: 3px solid #26272b; box-shadow: inset 0 0 0 3px #26272b, inset 0 0 0 5px #8f9196; letter-spacing: .02em; }
 html[lang="zh-Hans"] { --font: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Noto Sans KR", system-ui, sans-serif; }
+/* 위 막대: 글자가 줄바꿈되지 않게. 중간 너비에서는 이름 글자를 숨겨 자리를 낸다 (아이콘은 남는다) */
+.nav a, .lang button { white-space: nowrap; }
+.nav-logo, .lang, .nav .btn-sm { flex-shrink: 0; }
+@media (max-width: 900px) { .nav-logo span { display: none; } }
