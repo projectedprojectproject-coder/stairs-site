@@ -45,10 +45,11 @@
     { ko: '우물바닥에 기면서 하늘을 나는 꿈을 꾼다고요?', en: 'Crawling at the bottom of a well, dreaming of flying?', zh: '在井底爬着，还做着飞上天的梦？' },
     { ko: '당신같은 사람은 평범해요. *차고 넘치죠.*', en: 'People like you are ordinary. *We have plenty to spare.*', zh: '你这样的人很普通，*到处都是*。' },
     { ko: '저희는 인재를 원한거지 *인간 재앙*을 원하는게 아니라고요', en: 'We wanted human resources, not a *human disaster*.', zh: '我们要的是人才，不是*人祸*。' },
-    // 게임에 없는, 사이트에만 넣은 한마디 (색은 말한 사람마다: 회색, 노랑)
+    // 게임에 없는, 사이트에만 넣은 한마디 (색은 말한 사람마다: 회색, 노랑, 파랑)
     { ko: '출근하기 싫지만 어쩌겠어요? 쩐을 벌어야죠.', en: 'I don\'t want to go to work either, but what can you do? Gotta make that money.', zh: '我也不想上班，可有什么办法？钱总得挣啊。', gray: true },
     { ko: '올라간다!.... 내려간다.', en: 'Going up!.... Going down.', zh: '上去了！.... 下来了。', gray: true },
-    { ko: '출근은 누구보다 칼같은데, 결과물은 누구보다 난해하시네요', en: 'Nobody clocks in more punctually than you. Nobody\'s work is harder to make sense of, either.', zh: '上班比谁都准时，交出来的东西却比谁都难懂呢。', yellow: true }
+    { ko: '출근은 누구보다 칼같은데, 결과물은 누구보다 난해하시네요', en: 'Nobody clocks in more punctually than you. Nobody\'s work is harder to make sense of, either.', zh: '上班比谁都准时，交出来的东西却比谁都难懂呢。', yellow: true },
+    { ko: '싫으면 그만둬. 아, 구조조정이 먼저 그만두게 해 주겠지만.', en: 'If you hate it, quit. Oh, but the layoffs will take care of that for you first.', zh: '不想干就辞职啊。哦，不过裁员会先替你办好的。', blue: true }
   ];
   var el = document.getElementById('quote'), order = [], now = null;
   function next() {   // 섞어서 한 바퀴 다 돈 뒤 다시 섞는다. 같은 말이 이어 나오지 않게
@@ -64,7 +65,7 @@
     el.textContent = '';
     var line = el.appendChild(document.createElement('span'));
     now[l].split('*').forEach(function (part, i) { line.appendChild(document.createElement(i % 2 ? 'em' : 'span')).textContent = part; });
-    el.classList.toggle('gray', !!now.gray); el.classList.toggle('yellow', !!now.yellow);
+    el.classList.toggle('gray', !!now.gray); el.classList.toggle('yellow', !!now.yellow); el.classList.toggle('blue', !!now.blue);
   }
   if (el) {
     next(); draw();
