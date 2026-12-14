@@ -120,6 +120,15 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); text-align: center; margin-bottom: .
 .slides img.show { opacity: 1; }
 .final { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem; padding-bottom: 6rem; }
 .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; }
+/* 업무 시작: 마우스를 올리면 세게 떨린다 */
+@media (hover: hover) { .cta .btn-red:hover { animation: rattle .13s linear infinite; } }
+@keyframes rattle {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  20% { transform: translate(-4px, 2px) rotate(-1.6deg); }
+  40% { transform: translate(4px, -3px) rotate(1.4deg); }
+  60% { transform: translate(-3px, -2px) rotate(1.2deg); }
+  80% { transform: translate(3px, 3px) rotate(-1.4deg); }
+}
 .btn-demo { background: rgba(30,31,34,.8); }
 .btn-demo:hover { background: #34373c; }
 .final h2 { margin: 0; }
@@ -175,5 +184,5 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); text-align: center; margin-bottom: .
   .cta { grid-area: 3 / 3; align-self: start; flex-wrap: nowrap; gap: .7rem; }
   .final .btn { font-size: 1.05rem; padding: .6em 1.5em; }
 }
-@media (prefers-reduced-motion: reduce) { .spr { animation: none; } .slides img, .quote { transition: none; } .quote em { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .spr { animation: none; } .slides img, .quote { transition: none; } .quote em { animation: none; } .cta .btn-red:hover { animation: none; } }
 html[lang="zh-Hans"] { --font: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Noto Sans KR", system-ui, sans-serif; }
