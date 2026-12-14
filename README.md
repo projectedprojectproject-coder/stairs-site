@@ -4,14 +4,15 @@
 
 | 폴더 | 내용 |
 |---|---|
-| `promo_site/` | 홍보 사이트 (`index.html`, `style.css`, `site.js`, `i18n.js`, `assets/`). "D-30" 한 화면: 언어 고르기, itch.io 로 가는 단추, 아래 링크. 한국어 · English · 中文 — 오른쪽 위에서 고르거나 `?lang=ko|en|zh` |
+| `promo_site/` | 홍보 사이트 (`index.html`, `style.css`, `site.js`, `i18n.js`, `music.js`, `assets/`). "D-30" 한 화면: 음악 끄기, 언어 고르기, itch.io 로 가는 단추, 아래 링크. 한국어 · English · 中文 — 오른쪽 위에서 고르거나 `?lang=ko|en|zh` |
 | `demo_api/` | 웹 게임. 사이트에서 링크하지 않는다 (공유 미리보기 그림을 캡처할 때 쓴다) |
 | `vercel.json` | 주소 `/` 로 들어오면 `/promo_site/` 로 보낸다 |
 
 - 사이트 그림은 게임 시트에서 잘라 낸 주인공(`promo_site/tools_crop_sprites.py`)과, 공유 미리보기에 쓰는 게임 화면 캡처(`tools_capture_story.py`)이다.
+- 배경 음악(`promo_site/assets/office_beat.mp3`)은 샘플 없이 코드로 합성한 것: `tools_office_beat.js`(신시사이저)를 고치고 `python promo_site/tools_render_music.py` 로 다시 만든다 (playwright, numpy, ffmpeg 필요). 첫 클릭·키 입력 때 시작하고, 위 막대의 단추로 끈다.
 - 배포: https://stairs-site-nu.vercel.app (Vercel, `main` 에 푸시하면 다시 배포). 공유 미리보기(`og:*`)도 이 주소를 쓴다.
 - 공유 미리보기는 언어별: `vercel.json` 의 rewrites 가 `/promo_site/?lang=en` · `?lang=zh` 는 `page.en.html` · `page.zh.html`, 그 밖은 `page.ko.html` 로 보낸다 (`<head>` 의 제목·설명만 번역, 그림은 같음). rewrites 는 같은 이름 파일이 있으면 안 먹어서 `.vercelignore` 가 `promo_site/index.html` 을 뺀다. (파일 이름이 `index.*` 이면 Vercel 이 `/promo_site/` 에 먼저 내보내서 `page.*`.) `index.html` 이나 `i18n.js` 를 고치면 `python promo_site/tools_build_share_pages.py` 로 세 파일을 다시 만든다 (node 필요). 사이트에서 언어를 고르면 주소에 `?lang=` 이 붙어, 그 주소를 복사하면 그 언어 미리보기가 뜬다.
-- 전체 게임: https://stairs-of-promotion.itch.io/stairs-of-promotion (무료, 브라우저에서 플레이). 사이트의 "업무 시작" · "전체 게임 하기" 단추와 아래 itch.io 링크가 여기로 간다.
+- 전체 게임: https://stairs-of-promotion.itch.io/stairs-of-promotion (무료, 브라우저에서 플레이). 사이트의 "업무 시작" 단추와 아래 itch.io 링크가 여기로 간다.
 - 자리표시(TODO): SNS·문의 링크, 저작권 표기.
 
 ## 내 컴퓨터에서 보기

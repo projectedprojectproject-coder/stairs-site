@@ -45,12 +45,16 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); text-align: center; margin-bottom: .
 .btn-red:hover { background: #b44747; }
 .btn-lg { font-size: 1.15rem; padding: .85em 1.6em; }
 
-/* ---- 위 막대: 언어 고르기만 ---- */
+/* ---- 위 막대: 음악 끄기 · 언어 고르기 ---- */
 .nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: flex-end; gap: 1rem; padding: .55rem max(1rem, env(safe-area-inset-left)); background: rgba(30,31,34,.92); backdrop-filter: blur(6px); border-bottom: 1px solid #34373c; }
 .lang { display: flex; gap: 2px; padding: 2px; border: 1px solid #3b3f45; border-radius: 6px; background: #17181b; }
 .lang button { font: 700 .78rem var(--font); color: var(--muted); background: none; border: 0; border-radius: 4px; padding: .3em .55em; cursor: pointer; white-space: nowrap; }
 .lang button:hover { color: var(--text); }
 .lang button[aria-pressed="true"] { background: var(--gray); color: #fff; }
+.mute { display: inline-flex; align-items: center; justify-content: center; width: 31px; height: 31px; padding: 0; color: var(--muted); background: #17181b; border: 1px solid #3b3f45; border-radius: 6px; cursor: pointer; touch-action: manipulation; }
+.mute:hover, .mute[aria-pressed="true"] { color: var(--text); }
+.mute .on, .mute[aria-pressed="true"] .off { display: none; }
+.mute[aria-pressed="true"] .on { display: inline; }
 
 /* ---- D-30 ---- */
 .sec { max-width: var(--max); margin: 0 auto; padding: 5rem 1.25rem; }

@@ -30,6 +30,10 @@
 <!-- 글은 한국어가 원본. data-i18n 이 붙은 요소는 i18n.js 의 영어(en) · 중국어(zh) 글로 바뀐다 (site.js) -->
 
 <header class="nav">
+  <!-- 배경 음악 켜기 · 끄기 (music.js) -->
+  <button class="mute" id="mute" type="button" aria-pressed="false" title="음악 켜기 / 끄기" data-i18n-title="music">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M1 6h3V5h1V4h1V3h1V2h1v12H7v-1H6v-1H5v-1H4v-1H1z"/><path class="on" d="M10 6h1v4h-1zM12 4h1v8h-1zM14 2h1v12h-1z"/><path class="off" d="M10 5h1v1h1v1h1V6h1V5h1v1h-1v1h-1v2h1v1h1v1h-1v-1h-1V9h-1v1h-1v1h-1v-1h1V9h1V7h-1V6h-1z"/></svg>
+  </button>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="ko" lang="ko">한국어</button>
     <button type="button" data-lang="en" lang="en">EN</button>
@@ -43,7 +47,6 @@
   <span class="spr" style="background-image:url(assets/player_0_idle.png);--w:42;--h:101;--n:4;--fps:3;--s:1.2"></span>
   <h2 data-i18n="final.h2">D-30. 오늘도 출근하시죠.</h2>
   <a class="btn btn-red btn-lg" href="https://stairs-of-promotion.itch.io/stairs-of-promotion" target="_blank" rel="noopener" data-i18n="final.cta">▶ 업무 시작</a>
-  <a class="btn" href="https://stairs-of-promotion.itch.io/stairs-of-promotion" target="_blank" rel="noopener" data-i18n="hero.full">전체 게임 하기 (itch.io) ↗</a>
 </section>
 
 </main>
@@ -60,5 +63,6 @@
 
 <script src="i18n.js"></script>
 <script src="site.js"></script>
+<script src="music.js"></script>
 </body>
 </html>
