@@ -13,7 +13,7 @@
 - 배포: https://idontwanttoclockin.vercel.app (옛 주소 stairs-site-nu.vercel.app 도 열린다. Vercel, `main` 에 푸시하면 다시 배포). 공유 미리보기(`og:*`)도 이 주소를 쓴다.
 - 공유 미리보기는 언어별: `vercel.json` 의 rewrites 가 `/?lang=en` · `/?lang=zh` 는 `page.en.html` · `page.zh.html`, 그 밖은 `page.ko.html` 로 보낸다 (`<head>` 의 제목·설명만 번역, 그림은 같음). rewrites 는 같은 이름 파일이 있으면 안 먹어서 `.vercelignore` 가 `promo_site/index.html` 을 뺀다. (파일 이름이 `index.*` 이면 Vercel 이 폴더 주소에 먼저 내보내서 `page.*`.) `index.html` 이나 `i18n.js` 를 고치면 `python promo_site/tools_build_share_pages.py` 로 세 파일을 다시 만든다 (node 필요). 사이트에서 언어를 고르면 주소에 `?lang=` 이 붙어, 그 주소를 복사하면 그 언어 미리보기가 뜬다.
 - 전체 게임: https://stairs-of-promotion.itch.io/stairs-of-promotion (무료, 브라우저에서 플레이). 사이트의 "업무 시작" 단추와 아래 itch.io 링크가 여기로 간다.
-- 자리표시(TODO): SNS·문의 링크, 저작권 표기.
+- 문의: stairsofpromotion@gmail.com. 자리표시(TODO): SNS 링크, 저작권 표기.
 
 ## 내 컴퓨터에서 보기
 
