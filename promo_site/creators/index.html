@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko" data-meta="creators">
+<!-- 만든 파일: tools_build_creators.py. 고치려면 그 스크립트를 고치고 다시 실행 -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>만든 사람들 — 승급의 계단</title>
+<meta name="description" content="승급의 계단을 만든 사람들의 한마디.">
+<meta name="theme-color" content="#1E1F22">
+<link rel="canonical" href="https://idontwanttoclockin.vercel.app/creators/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://idontwanttoclockin.vercel.app/creators/">
+<meta property="og:title" content="승급의 계단 · Stairs of Promotion — Creators">
+<meta property="og:description" content="승급의 계단을 만든 사람들의 한마디.">
+<meta property="og:image" content="https://idontwanttoclockin.vercel.app/assets/story_2_notice.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon-192.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="sub creators">
+
+<header class="nav">
+  <nav class="links">
+    <a href="../" data-page="" data-i18n="nav.home">홈</a>
+    <a href="../demo/" data-page="demo/" data-i18n="nav.demo">체험판</a>
+    <a href="../agents/" data-page="agents/" data-i18n="nav.agents">에이전트</a>
+    <a href="../creators/" data-page="creators/" aria-current="page" data-i18n="nav.creators">만든 사람들</a>
+  </nav>
+  <!-- 배경 음악 켜기 · 끄기 (music.js) -->
+  <button class="mute" id="mute" type="button" aria-pressed="false" title="음악 켜기 / 끄기" data-i18n-title="music">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><path d="M1 6h3V5h1V4h1V3h1V2h1v12H7v-1H6v-1H5v-1H4v-1H1z"/><path class="on" d="M10 6h1v4h-1zM12 4h1v8h-1zM14 2h1v12h-1z"/><path class="off" d="M10 5h1v1h1v1h1V6h1V5h1v1h-1v1h-1v2h1v1h1v1h-1v-1h-1V9h-1v1h-1v1h-1v-1h1V9h1V7h-1V6h-1z"/></svg>
+  </button>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="ko" lang="ko">한국어</button>
+    <button type="button" data-lang="en" lang="en">EN</button>
+    <button type="button" data-lang="zh" lang="zh-Hans">中文</button>
+  </div>
+</header>
+
+<main>
+<section class="sec">
+  <h2 data-i18n="cr.h2">만든 사람들의 한마디</h2>
+  <p class="lead" data-i18n="cr.lead">이 회사를 지은 사람들입니다. 퇴근은 아직입니다.</p>
+  <ul class="creator-list" id="creators">
+    <li class="creator is-empty"><div class="photo"></div><h3>이름</h3><p class="role">맡은 일</p><blockquote>여기에 한마디가 들어갑니다.</blockquote></li>
+    <li class="creator is-empty"><div class="photo"></div><h3>이름</h3><p class="role">맡은 일</p><blockquote>여기에 한마디가 들어갑니다.</blockquote></li>
+    <li class="creator is-empty"><div class="photo"></div><h3>이름</h3><p class="role">맡은 일</p><blockquote>여기에 한마디가 들어갑니다.</blockquote></li>
+  </ul>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-links">
+    <!-- TODO(링크): is-todo 가 붙은 주소는 자리표시. 정해지면 href 를 바꾸고 is-todo 를 지운다 -->
+    <a href="https://stairs-of-promotion.itch.io/stairs-of-promotion" target="_blank" rel="noopener">itch.io</a>
+    <a class="is-todo" href="#" data-todo="sns"><span data-i18n="foot.sns">SNS</span> <span class="todo">TODO</span></a>
+    <a href="mailto:stairsofpromotion@gmail.com" title="stairsofpromotion@gmail.com" data-i18n="foot.contact">문의</a>
+  </div>
+</footer>
+
+<script src="../i18n.js"></script>
+<script src="../site.js"></script>
+<script src="../creators.js"></script>
+<script src="../music.js"></script>
+</body>
+</html>

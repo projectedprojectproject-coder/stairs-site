@@ -33,7 +33,11 @@
   }
   function stop() { on = false; show(); if (ctx) fade(0); }
 
+  // 10번 잇달아 누르면 만든 사람들 페이지의 고치기 창 (열쇠는 서버가 확인한다). 짝수 번이라 음악은 원래대로 돌아온다
+  var ROOT = new URL('.', document.currentScript.src).href, presses = 0, lastPress = 0;
   btn.addEventListener('click', function () {
+    var now = Date.now(); presses = now - lastPress < 900 ? presses + 1 : 1; lastPress = now;
+    if (presses === 10) { presses = 0; setTimeout(function () { if (window.StairsAdmin) window.StairsAdmin(); else location.href = ROOT + 'creators/' + location.search + '#edit'; }, 0); }
     if (on) stop(); else play();
     muted = !on;
     try { localStorage.setItem('stairs-music', on ? 'on' : 'off'); } catch (e) {}

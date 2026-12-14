@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/creators",
+      "destination": "/creators/",
+      "permanent": false
+    },
+    {
       "source": "/agents",
       "destination": "/agents/",
       "permanent": false
@@ -32,6 +37,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/creators/",
+      "destination": "/promo_site/creators/index.html"
+    },
     {
       "source": "/agents/",
       "destination": "/promo_site/agents/index.html"

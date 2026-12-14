@@ -4,9 +4,8 @@
 
 실행: 저장소 맨 위에서  python promo_site/tools_build_agents.py   (index.html 의 위 막대 · 바닥글을 고쳤을 때도)
 """
-import io, os, re
+from tools_page import write_page
 
-HERE = os.path.dirname(os.path.abspath(__file__))
 KO = {  # 지도 글자 (한국어 원본)
     'idea': '아이디어', 'plan': 'Planner', 'plan2': '할 일 정하기', 'pqa': 'Plan QA', 'pqa2': '규칙 검사', 'ok': '사람 승인?',
     'mech': 'Mechanics', 'mech2': '수치와 규칙', 'des': 'Designer', 'des2': '그림 · 소리', 'dqa': 'Design QA', 'dqa2': '그림 · 소리 검사',
@@ -62,35 +61,7 @@ p += [box(105, 6, 150, 48, 'g', 'idea'), box(105, 82, 150, 66, 'g', 'plan', 'pla
       t('redo', 296, 170, 'r', 'start'), t('redraw', L - 8, 557, 'r', 'end'), t('fix', R + 8, 557, 'r', 'start')]
 TALL = '<svg class="map tall" viewBox="0 0 360 932" role="img" aria-labelledby="map-h">%s</svg>' % ''.join(p).replace('url(#ar)', 'url(#ar2)').replace('url(#ab)', 'url(#ab2)')
 
-src = io.open(os.path.join(HERE, 'index.html'), encoding='utf-8').read()
-header = re.search(r'<header class="nav">.*?</header>', src, re.S).group(0)
-footer = re.search(r'<footer class="foot">.*?</footer>', src, re.S).group(0)
-header = header.replace(' aria-current="page"', '').replace('data-page="agents/"', 'data-page="agents/" aria-current="page"').replace('href="agents/"', 'href="./"').replace('href="demo/"', 'href="../demo/"').replace('href="./" data-page=""', 'href="../" data-page=""')
-html = '''<!DOCTYPE html>
-<html lang="ko" data-meta="agents">
-<!-- 만든 파일: tools_build_agents.py. 고치려면 그 스크립트를 고치고 다시 실행 -->
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>에이전트 지도 — 승급의 계단</title>
-<meta name="description" content="승급의 계단을 만든 AI 에이전트들. 일은 나눠 맡고, 결재는 사람이 합니다.">
-<meta name="theme-color" content="#1E1F22">
-<link rel="canonical" href="https://idontwanttoclockin.vercel.app/agents/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://idontwanttoclockin.vercel.app/agents/">
-<meta property="og:title" content="승급의 계단 · Stairs of Promotion — Agents">
-<meta property="og:description" content="승급의 계단을 만든 AI 에이전트들. 일은 나눠 맡고, 결재는 사람이 합니다.">
-<meta property="og:image" content="https://idontwanttoclockin.vercel.app/assets/story_2_notice.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/icon-192.png">
-<link rel="stylesheet" href="../style.css">
-</head>
-<body class="agents">
-
-%s
-
-<main>
-<section class="sec">
+MAIN = '''<section class="sec">
   <h2 id="map-h" data-i18n="ag.h2">이 게임, 이렇게 만들었습니다</h2>
   <p class="lead" data-i18n="ag.lead">일은 AI 에이전트들이 나눠 맡고, 결재는 사람이 합니다.</p>
   <div class="map-box">
@@ -102,17 +73,6 @@ html = '''<!DOCTYPE html>
     <li><h3 data-i18n="ag.s2h">제작</h3><p data-i18n="ag.s2p">Mechanics가 게임 수치와 규칙을 정하면 Designer는 그림과 소리를, Developer는 코드를 동시에 만듭니다. QA 검사에서 걸리면 고쳐서 다시 냅니다. 그림과 소리는 사람이 한 번 더 보고, 코드는 Refactor가 게임 동작은 그대로 둔 채 깔끔하게 정리합니다.</p></li>
     <li><h3 data-i18n="ag.s3h">완성</h3><p data-i18n="ag.s3p">Publisher가 둘을 합쳐 제대로 돌아가는지 시험하고 나면, 게임이 나옵니다.</p></li>
   </ol>
-</section>
-</main>
-
-%s
-
-<script src="../i18n.js"></script>
-<script src="../site.js"></script>
-<script src="../music.js"></script>
-</body>
-</html>
-''' % (header, WIDE, TALL, footer)
-os.makedirs(os.path.join(HERE, 'agents'), exist_ok=True)
-io.open(os.path.join(HERE, 'agents', 'index.html'), 'w', encoding='utf-8', newline='\n').write(html)
-print('agents/index.html')
+</section>''' % (WIDE, TALL)
+write_page('agents', 'tools_build_agents.py', '에이전트 지도 — 승급의 계단', '승급의 계단을 만든 AI 에이전트들. 일은 나눠 맡고, 결재는 사람이 합니다.',
+           '승급의 계단 · Stairs of Promotion — Agents', MAIN)

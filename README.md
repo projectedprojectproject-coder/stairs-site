@@ -10,6 +10,7 @@
 - 사이트 그림은 게임 시트에서 잘라 낸 주인공(`tools_crop_sprites.py`), 공유 미리보기용 게임 화면(`tools_capture_story.py`), 슬라이드쇼용 게임 화면(`tools_capture_shots.py` → `assets/game_*.png`)이다. 이 스크립트들은 게임(`demo_api/`)이 있는 게임 저장소에서 돌린다.
 - `stage.js`: D-30 뒤의 게임 화면 슬라이드쇼(30초마다, 불투명도 30%)와 주인공 위 한마디(10초마다). 한마디는 게임 오버 문구와 그 번역이고, 몇몇은 일부 낱말만 빨간 글씨(`stage.js` 에서 *별표* 로 표시), 회색 두 줄, 노란 한 줄, 파란 한 줄은 사이트에만 있다.
 - 배경 음악(`promo_site/assets/office_beat.mp3`)은 샘플 없이 코드로 합성한 것: `tools_office_beat.js`(신시사이저)를 고치고 `python promo_site/tools_render_music.py` 로 다시 만든다 (playwright, numpy, ffmpeg 필요). 첫 클릭·키 입력 때 시작하고, 위 막대의 단추로 끈다.
+- 만든 사람들: `/creators/` (`promo_site/creators/`, `creators.js`). 글은 사이트에서 고친다: 음악 단추를 10번 누르고 열쇠를 넣는다. 저장은 `api/creators.mjs` 가 Vercel Blob(비공개)에 한다 — Blob 저장소를 프로젝트에 연결해야 저장된다. 사이트가 다 되면 고치기 기능은 빼고 글을 페이지에 박아 넣을 예정.
 - 에이전트 지도: `/agents/` (`promo_site/agents/`). `python promo_site/tools_build_agents.py` 가 만든다: 지도는 SVG(넓은 화면 · 휴대폰 두 벌), 글은 `i18n.js` 의 `ag.*`. `index.html` 의 위 막대나 바닥글을 고치면 다시 돌린다.
 - 체험판: `/demo/` (`promo_site/demo/`). 최신 게임을 `python promo_site/tools_build_demo.py <게임 저장소의 demo_api 폴더>` 로 잠가 만든 사본이다 (직접 고치지 말 것): 첫 입력과 함께 1층부터, 40층에서 끝. 다른 모드 · 장애물 보기 · 주소 매개변수(lang 빼고)는 막혀 있다.
 - 배포: https://idontwanttoclockin.vercel.app (옛 주소 stairs-site-nu.vercel.app 도 열린다. Vercel, `main` 에 푸시하면 다시 배포). 공유 미리보기(`og:*`)도 이 주소를 쓴다.
