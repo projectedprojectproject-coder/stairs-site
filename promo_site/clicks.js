@@ -16,9 +16,9 @@
   }
   document.addEventListener('click', function (e) {
     if (!e.isTrusted) return;   // 스크립트가 만든 클릭은 빼고
-    var a = e.target.closest && e.target.closest('.cta a');
-    n[a ? (a.classList.contains('btn-demo') ? 'demo' : 'start') : 'other']++;
-    if (a) send(); else if (!timer) timer = setTimeout(send, 3000);   // 떠나는 단추는 바로, 나머지는 모아서
+    var a = e.target.closest && e.target.closest('a[href]'), cta = a && a.closest('.cta');
+    n[cta ? (a.classList.contains('btn-demo') ? 'demo' : 'start') : 'other']++;
+    if (a) send(); else if (!timer) timer = setTimeout(send, 1000);   // 링크는 페이지를 떠나므로 바로, 나머지는 잠깐 모아서
   }, true);
   window.addEventListener('pagehide', send);
   document.addEventListener('visibilitychange', function () { if (document.hidden) send(); });
