@@ -67,7 +67,7 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); text-align: center; margin-bottom: .
 /* 두 줄 자리를 늘 비워 두어, 말 길이가 달라도 아래가 움직이지 않는다 */
 .quote { display: flex; align-items: flex-end; justify-content: center; min-height: 2.8em; max-width: 30em; margin: 0; font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 800; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; transition: opacity .4s; }
 .quote.gray { color: var(--muted); }
-.quote.red { color: #F26D6D; }   /* 단추의 빨강보다 밝게: 어두운 배경에서 읽히도록 */
+.quote em { font-style: normal; color: #F26D6D; }   /* 단추의 빨강보다 밝게: 어두운 배경에서 읽히도록 */
 .quote.out { opacity: 0; }
 
 /* ---- 바닥글 ---- */
@@ -76,5 +76,26 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); text-align: center; margin-bottom: .
 .foot-links a { text-decoration: none; }
 
 @media (max-width: 640px) { .sec { padding: 3.5rem 1rem; } .quote { min-height: 5.6em; } }
+@media (max-width: 360px) { .final h2 { font-size: 7vw; } }
+/* 손가락으로 누르는 화면: 누를 것은 모두 44px 이상 */
+@media (pointer: coarse) {
+  .nav { gap: .5rem; padding-top: .3rem; padding-bottom: .3rem; }
+  .mute { width: 46px; height: 46px; }
+  .mute svg { width: 20px; height: 20px; }
+  .lang { padding: 0; }
+  .lang button { min-width: 44px; min-height: 44px; font-size: .85rem; }
+  .foot { padding-top: 1rem; }
+  .foot-links { gap: 0 1.4rem; margin-bottom: .2rem; }
+  .foot-links a { display: inline-flex; align-items: center; gap: .3em; min-width: 44px; min-height: 44px; justify-content: center; }
+  .btn, .mute, .lang button { -webkit-tap-highlight-color: transparent; }
+}
+/* 휴대폰을 가로로: 주인공을 왼쪽에 두어 단추까지 한 화면에 */
+@media (orientation: landscape) and (max-height: 500px) {
+  .final { display: grid; grid-template-columns: 1fr auto auto 1fr; width: 100%; align-items: center; gap: .5rem 1.6rem; padding: .7rem 1rem .9rem; }
+  .quote { grid-column: 1 / -1; justify-self: center; min-height: 2.8em; max-width: 34em; font-size: clamp(1.1rem, 2.6vw, 1.4rem); }
+  .final .spr { --s: 1.1 !important; grid-area: 2 / 2 / 4 / 3; }
+  .final h2 { grid-area: 2 / 3; align-self: end; font-size: clamp(1.4rem, 3.6vw, 1.9rem); }
+  .final .btn { grid-area: 3 / 3; align-self: start; justify-self: center; font-size: 1.05rem; padding: .6em 1.5em; }
+}
 @media (prefers-reduced-motion: reduce) { .spr { animation: none; } .slides img, .quote { transition: none; } }
 html[lang="zh-Hans"] { --font: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Noto Sans KR", system-ui, sans-serif; }

@@ -38,14 +38,17 @@
     muted = !on;
     try { localStorage.setItem('stairs-music', on ? 'on' : 'off'); } catch (e) {}
   });
-  // 첫 입력 때 시작 (전에 꺼 두었으면 시작하지 않는다)
+  // 첫 입력 때 시작 (전에 꺼 두었으면 시작하지 않는다). 아이폰은 빈 곳을 누르면 click 이 안 오므로 touchend 도 듣고,
+  // 밀기처럼 소리가 안 풀리는 입력이면 정말 소리가 날 때까지 다음 입력에서 다시 시도한다
+  var EVENTS = ['click', 'touchend', 'keydown'];
   function first(e) {
-    if (btn.contains(e.target)) { off(); return; }
+    if (muted || btn.contains(e.target)) { off(); return; }
     if (e.type === 'keydown' && /^(Tab|Shift|Control|Alt|Meta|Escape)$/.test(e.key)) return;
-    off(); if (!muted && !on) play();
+    if (!on) play(); else ctx.resume();
+    if (ctx.state === 'running') off(); else ctx.onstatechange = function () { if (ctx.state === 'running') off(); };
   }
-  function off() { document.removeEventListener('click', first); document.removeEventListener('keydown', first); }
-  document.addEventListener('click', first); document.addEventListener('keydown', first);
+  function off() { EVENTS.forEach(function (n) { document.removeEventListener(n, first); }); }
+  EVENTS.forEach(function (n) { document.addEventListener(n, first); });
   // 다른 탭으로 가면 쉬고, 돌아오면 잇는다
   document.addEventListener('visibilitychange', function () { if (ctx) { if (document.hidden) ctx.suspend(); else if (on) ctx.resume(); } });
 
