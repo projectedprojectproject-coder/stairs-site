@@ -7,7 +7,7 @@ import { createHash, scryptSync, timingSafeEqual } from 'node:crypto';
 import { BlobNotFoundError, get, head, put } from '@vercel/blob';
 
 const FILE = 'creators.json', COUNT = 3, LANGS = ['ko', 'en', 'zh'];
-const MAX = { name: 40, role: 60, words: 600 }, MAX_PHOTO = 200000, MIN_KEY = 6;
+const MAX = { name: 40, role: 60, words: 1200 }, MAX_PHOTO = 200000, MIN_KEY = 6;
 const KEY_HASH = 'scrypt:75afbcea3f7454b9008ed247691a9504:df2732090f8c9182539e09e4814e0844ee30876b7f51e620cdef84952c60cf6c';
 
 const empty = () => ({ creators: Array.from({ length: COUNT }, () => ({ photo: null, texts: {} })) });
