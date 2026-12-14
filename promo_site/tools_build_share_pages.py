@@ -44,7 +44,7 @@ for l in ['en', 'zh']:
     doc = put(doc, r'(<meta property="og:url" content=")([^"]*)(")', url)
     doc = put(doc, r'(<meta property="og:title" content=")([^"]*)(")', d['meta.title'])
     doc = put(doc, r'(<meta property="og:description" content=")([^"]*)(")', d['meta.og'])
-    doc = put(doc, r'(<meta property="og:image:alt" content=")([^"]*)(")', re.sub('<[^>]+>', '', d['story.a2']))
+    doc = put(doc, r'(<meta property="og:image:alt" content=")([^"]*)(")', re.sub('<[^>]+>', '', d['meta.imgalt']))
     doc = put(doc, r'(<meta property="og:locale" content=")([^"]*)(")', LOCALE[l])
     alts = ''.join('<meta property="og:locale:alternate" content="%s">\n' % LOCALE[o] for o in LOCALE if o != l)
     doc = re.sub(r'(?:<meta property="og:locale:alternate" content="[^"]*">\n)+', alts, doc, count=1)

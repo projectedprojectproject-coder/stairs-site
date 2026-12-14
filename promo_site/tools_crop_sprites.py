@@ -3,7 +3,7 @@
 게임 시트(demo_api/assets)에서 프레임을 그대로 잘라 promo_site/assets 에 둔다.
 새로 그리거나 고치지 않는다: 프레임을 자르고, 여러 프레임은 가로 띠로 잇고, 빈 테두리만 덜어 낸다.
 크기를 키우는 것은 브라우저(image-rendering: pixelated)가 한다.
-페이지가 쓰는 것만 만든다. 스토리 장면은 tools_capture_story.py, 막기 GIF는 tools_record_parry_gif.py.
+페이지가 쓰는 것만 만든다. 공유 미리보기 그림(story_2_notice.png)은 tools_capture_story.py.
 
 실행: 저장소 맨 위에서  python promo_site/tools_crop_sprites.py
 """
@@ -43,14 +43,7 @@ def strip(name, fs, pad=1):
 
 A = DEF['player']['animations']
 strip('player_0_idle', frames('player', 0, A['idle']['frames']))      # 사원 (player.png 0행)
-strip('player_0_step', frames('player', 0, A['step']['frames']))
-strip('player_0_parry', frames('player', 0, [8]))
-strip('player_0_box', frames('player', 0, A['box_exit']['frames']))
-strip('proj_clipboard', frames('projectiles', 0, DEF['projectiles']['animations']['clipboard']['frames']))
-strip('stair_zone1', frames('stairs', 0, [0]), pad=0)
 
 # 통째로 쓰는 그림은 그대로 복사
-for f in ['logo.png', 'title_bg.png', 'bg_result.png']:
-    shutil.copyfile(os.path.join(SRC, f), os.path.join(OUT, f))
-for f in ['icon-192.png', 'icon-512.png']:
+for f in ['icon-192.png']:
     shutil.copyfile(os.path.join(ROOT, 'demo_api', f), os.path.join(OUT, f))
