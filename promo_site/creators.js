@@ -6,11 +6,11 @@
   'use strict';
   var API = '/api/creators', LANGS = ['ko', 'en', 'zh'], FIELDS = ['name', 'role', 'words'], MAX = { name: 40, role: 60, words: 600 };
   var UI = {
-    ko: { name: '이름', role: '맡은 일', words: '여기에 한마디가 들어갑니다.', fWords: '한마디', photo: '사진', noPhoto: '사진 지우기', save: '저장', saving: '저장하는 중…', saved: '저장했습니다. 방문자에게는 1분쯤 뒤에 보입니다.', done: '고치기 끝내기', lose: '저장하지 않은 글이 있습니다. 그래도 끝낼까요?',
+    ko: { name: '이름', role: '맡은 일', words: '여기에 한마디가 들어갑니다.', fWords: '한마디', photo: '사진', noPhoto: '사진 지우기', save: '저장', saving: '저장하는 중…', saved: '저장했습니다. 방문자에게는 5분쯤 뒤에 보입니다.', done: '고치기 끝내기', lose: '저장하지 않은 글이 있습니다. 그래도 끝낼까요?',
       edit: '한국어 글을 고치는 중입니다. 다른 언어는 위에서 언어를 바꿔 고치세요.', keyH: '관리자 열쇠', key: '열쇠', open: '열기', cancel: '취소', e_key: '열쇠가 맞지 않습니다.', e_setup: '아직 저장소를 연결하지 않아서 저장할 수 없습니다.', e_photo: '이 사진은 쓸 수 없습니다.', e_net: '저장하지 못했습니다. 잠시 뒤 다시 해 주세요.', e_open: '열지 못했습니다. 잠시 뒤 다시 해 주세요.' },
-    en: { name: 'Name', role: 'Role', words: 'Their words will go here.', fWords: 'Words', photo: 'Photo', noPhoto: 'Remove photo', save: 'Save', saving: 'Saving…', saved: 'Saved. Visitors will see it in about a minute.', done: 'Finish editing', lose: 'You have unsaved changes. Finish anyway?',
+    en: { name: 'Name', role: 'Role', words: 'Their words will go here.', fWords: 'Words', photo: 'Photo', noPhoto: 'Remove photo', save: 'Save', saving: 'Saving…', saved: 'Saved. Visitors will see it in about 5 minutes.', done: 'Finish editing', lose: 'You have unsaved changes. Finish anyway?',
       edit: 'You are editing the English text. Switch the language above to edit the others.', keyH: 'Admin key', key: 'Key', open: 'Open', cancel: 'Cancel', e_key: 'That key is not right.', e_setup: 'Storage isn\'t connected yet, so this can\'t be saved.', e_photo: 'This photo can\'t be used.', e_net: 'Could not save. Please try again shortly.', e_open: 'Could not open. Please try again shortly.' },
-    zh: { name: '姓名', role: '负责内容', words: '这里会放上他们的话。', fWords: '想说的话', photo: '照片', noPhoto: '删除照片', save: '保存', saving: '正在保存…', saved: '已保存。访客大约一分钟后能看到。', done: '结束编辑', lose: '还有未保存的内容，仍要结束吗？',
+    zh: { name: '姓名', role: '负责内容', words: '这里会放上他们的话。', fWords: '想说的话', photo: '照片', noPhoto: '删除照片', save: '保存', saving: '正在保存…', saved: '已保存。访客大约五分钟后能看到。', done: '结束编辑', lose: '还有未保存的内容，仍要结束吗？',
       edit: '正在编辑中文内容。要编辑其他语言，请在上方切换语言。', keyH: '管理员密钥', key: '密钥', open: '打开', cancel: '取消', e_key: '密钥不正确。', e_setup: '尚未连接存储，无法保存。', e_photo: '无法使用这张照片。', e_net: '保存失败，请稍后再试。', e_open: '无法打开，请稍后再试。' }
   };
   var FACE = '<svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 1h6v1h1v5h-1v1H5V7H4V2h1zM3 10h10v1h1v5H2v-5h1z"/></svg>';

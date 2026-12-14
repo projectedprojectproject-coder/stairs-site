@@ -30,7 +30,7 @@ function keyOk(k) {
 
 export async function GET() {
   if (!hasStore()) return json(empty(), 200, 'public, max-age=0, s-maxage=30');
-  try { return json((await load()).data, 200, 'public, max-age=0, s-maxage=30, stale-while-revalidate=60'); }
+  try { return json((await load()).data, 200, 'public, max-age=0, s-maxage=300, stale-while-revalidate=600'); }
   catch (e) { console.error(e); return json({ error: 'store' }, 502); }
 }
 
