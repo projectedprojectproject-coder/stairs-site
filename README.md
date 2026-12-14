@@ -24,3 +24,7 @@
 python -m http.server 8805
 ```
 뒤 http://localhost:8805/promo_site/ 를 연다.
+
+## 사람 클릭 수 (Supabase)
+
+`promo_site/clicks.js` 가 첫 화면 · Agents · Creators 에서 사람이 누른 횟수만 Supabase 프로젝트 `stairs-site` 에 더한다 (체험판 안에서 누른 것은 세지 않는다). 표 만들기는 `promo_site/tools_clicks.sql`. 보는 곳: Supabase > Table Editor 의 `human_click_total` (전체) 와 `human_clicks` (날짜별, 한국 시각). `clicks.js` 안의 열쇠는 공개용이라 더하기만 된다.

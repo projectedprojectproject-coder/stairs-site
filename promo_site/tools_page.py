@@ -15,7 +15,7 @@ def write_page(name, tool, title, desc, og_title, main, scripts=()):
         return 'href="../%s" data-page="%s"%s' % (p, p, ' aria-current="page"' if p == name + '/' else '')
     header, n = re.subn(r'href="[^"]*" data-page="([^"]*)"', link, header)
     assert n >= 3 and ' aria-current' in header, name
-    js = ''.join('<script src="%s"></script>\n' % s for s in ['../i18n.js', '../site.js', *scripts, '../music.js'])
+    js = ''.join('<script src="%s"></script>\n' % s for s in ['../i18n.js', '../site.js', *scripts, '../music.js', '../clicks.js'])
     html = f'''<!DOCTYPE html>
 <html lang="ko" data-meta="{name}">
 <!-- 만든 파일: {tool}. 고치려면 그 스크립트를 고치고 다시 실행 -->
