@@ -12,7 +12,7 @@ index.html 이나 i18n.js 를 고친 뒤 다시 실행: 저장소 맨 위에서 
 import html, io, json, os, re, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SITE = 'https://stairs-site-nu.vercel.app/promo_site/'
+SITE = 'https://idontwanttoclockin.vercel.app/promo_site/'
 LOCALE = {'ko': 'ko_KR', 'en': 'en_US', 'zh': 'zh_CN'}
 HTML_LANG = {'en': 'en', 'zh': 'zh-Hans'}
 
