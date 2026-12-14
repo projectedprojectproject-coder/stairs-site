@@ -65,7 +65,7 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); text-align: center; margin-bottom: .
 .final h2 { margin: 0; }
 .final h2, .quote { text-shadow: 0 1px 3px var(--bg), 0 0 12px var(--bg); }
 /* 두 줄 자리를 늘 비워 두어, 말 길이가 달라도 아래가 움직이지 않는다 */
-.quote { display: flex; align-items: flex-end; justify-content: center; min-height: 3.1em; max-width: 34em; margin: 0; font-size: 1.1rem; font-weight: 700; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; transition: opacity .4s; }
+.quote { display: flex; align-items: flex-end; justify-content: center; min-height: 2.8em; max-width: 30em; margin: 0; font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 800; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; transition: opacity .4s; }
 .quote.gray { color: var(--muted); }
 .quote.out { opacity: 0; }
 
@@ -74,6 +74,6 @@ h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); text-align: center; margin-bottom: .
 .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem; margin-bottom: .8rem; }
 .foot-links a { text-decoration: none; }
 
-@media (max-width: 640px) { .sec { padding: 3.5rem 1rem; } .quote { min-height: 4.6em; } }
+@media (max-width: 640px) { .sec { padding: 3.5rem 1rem; } .quote { min-height: 5.6em; } }
 @media (prefers-reduced-motion: reduce) { .spr { animation: none; } .slides img, .quote { transition: none; } }
 html[lang="zh-Hans"] { --font: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Noto Sans KR", system-ui, sans-serif; }

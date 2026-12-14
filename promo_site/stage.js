@@ -3,8 +3,8 @@
   'use strict';
   var SLIDE_MS = 30000, QUOTE_MS = 10000;
 
-  // ---- 게임 화면: 30초마다 다음 장으로 디졸브 (흐리기와 빠르기는 style.css 의 .slides) ----
-  var SHOTS = ['shot_3_floor4', 'shot_1_title', 'shot_4_floor23', 'shot_5_practice', 'shot_6_layoff', 'shot_2_lobby'];
+  // ---- 게임 화면(tools_capture_shots.py): 30초마다 다음 장으로 디졸브 (흐리기와 빠르기는 style.css 의 .slides) ----
+  var SHOTS = ['game_10F', 'game_28F', 'game_65F', 'game_47F', 'game_32F', 'game_79F'];
   var box = document.getElementById('slides');
   function slide(i) {
     var img = new Image();
