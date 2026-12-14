@@ -2,15 +2,9 @@
 (function () {
   'use strict';
 
-  // ---- TODO(호스팅): 게임을 웹에 올리면 여기에 주소를 넣는다 ----
-  // 비워 두면 저장소 안의 웹 판(../demo_api/index.html)으로 연결된다.
-  var HOSTED_PLAY_URL = '';   // 예: 'https://example.com/play/'
-
-  var GAME_URL = HOSTED_PLAY_URL || '../demo_api/index.html';
+  // 체험판은 저장소 안의 웹 판. 전체 게임은 itch.io (주소는 index.html 의 링크)
+  var GAME_URL = '../demo_api/index.html';
   var TRIAL_FLOOR = 20;       // 체험판이 끝나는 층 (게임의 ?trial= 값)
-  if (HOSTED_PLAY_URL) {
-    document.querySelectorAll('a[data-play]').forEach(function (a) { a.href = HOSTED_PLAY_URL; });
-  }
 
   // ---- 체험판 (페이지 안의 게임) ----
   var game = document.getElementById('trial-game'), end = document.getElementById('trial-end');

@@ -62,8 +62,9 @@
         <b>30일 안에 승급하지 못하면 해고.</b> 남은 길은 하나 — 꼭대기까지 오르는 것.</p>
       <div class="cta">
         <a class="btn btn-red btn-lg" href="#trial" data-i18n="hero.cta">▶ 바로 체험하기</a>
+        <a class="btn btn-lg" href="https://stairs-of-promotion.itch.io/stairs-of-promotion" target="_blank" rel="noopener" data-i18n="hero.full">전체 게임 하기 (itch.io) ↗</a>
       </div>
-      <p class="cta-note"><span data-i18n="hero.note">설치 없이 PC · 휴대폰 브라우저에서 · 무료 여부/가격:</span> <span class="todo">TODO</span></p>
+      <p class="cta-note"><span data-i18n="hero.note">설치 없이 PC · 휴대폰 브라우저에서 · 무료</span></p>
     </div>
 
     <!-- 계단 위 주인공: 게임 시트에서 자른 계단 칸과 주인공 프레임을 쌓아 보여 준다 -->
@@ -112,12 +113,12 @@
   <h2 data-i18n="trial.h2">체험판</h2>
   <p class="lead" data-i18n="trial.lead">설치도, 메뉴도 없이 바로 1층부터. 화면을 누르면 출근 시작 (소리가 켜집니다).</p>
   <div class="trial-frame">
-    <!-- 화면에 가까워질 때 불러온다 (게임 그림·소리를 미리 받지 않게). src 는 site.js 가 GAME_URL 로 바꿀 수 있다 -->
+    <!-- 화면에 가까워질 때 불러온다 (게임 그림·소리를 미리 받지 않게). src 는 site.js 의 GAME_URL 과 같게 -->
     <iframe id="trial-game" src="../demo_api/index.html?trial=20" loading="lazy" title="승급의 계단 체험판" data-i18n-title="trial.frame"
             allow="fullscreen; autoplay" allowfullscreen></iframe>
     <div class="trial-end" id="trial-end" hidden>
       <p data-i18n="trial.end"><b>체험판 끝!</b> 꼭대기까지는 아직 멀었습니다.</p>
-      <a class="btn btn-red" data-play href="../demo_api/index.html" data-i18n="trial.endbtn">▶ 전체 게임 이어서 하기</a>
+      <a class="btn btn-red" href="https://stairs-of-promotion.itch.io/stairs-of-promotion" target="_blank" rel="noopener" data-i18n="trial.endbtn">▶ 전체 게임 하기 (itch.io) ↗</a>
     </div>
   </div>
   <div class="trial-bar">
@@ -246,14 +247,15 @@
   <span class="spr" style="background-image:url(assets/player_0_idle.png);--w:42;--h:101;--n:4;--fps:3;--s:1.2"></span>
   <h2 data-i18n="final.h2">D-30. 오늘도 출근하시죠.</h2>
   <a class="btn btn-red btn-lg" href="#trial" data-i18n="final.cta">▶ 업무 시작</a>
+  <a class="btn" href="https://stairs-of-promotion.itch.io/stairs-of-promotion" target="_blank" rel="noopener" data-i18n="hero.full">전체 게임 하기 (itch.io) ↗</a>
 </section>
 
 </main>
 
 <footer class="foot">
   <div class="foot-links">
-    <!-- TODO(링크): 아래 주소는 모두 자리표시. 정해지면 href 를 바꾸고 is-todo 를 지운다 -->
-    <a class="is-todo" href="#" data-todo="store"><span data-i18n="foot.store">스토어</span> <span class="todo">TODO</span></a>
+    <!-- TODO(링크): is-todo 가 붙은 주소는 자리표시. 정해지면 href 를 바꾸고 is-todo 를 지운다 -->
+    <a href="https://stairs-of-promotion.itch.io/stairs-of-promotion" target="_blank" rel="noopener">itch.io</a>
     <a class="is-todo" href="#" data-todo="sns"><span data-i18n="foot.sns">SNS</span> <span class="todo">TODO</span></a>
     <a class="is-todo" href="#" data-todo="presskit"><span data-i18n="foot.press">프레스 키트</span> <span class="todo">TODO</span></a>
     <a class="is-todo" href="#" data-todo="contact"><span data-i18n="foot.contact">문의</span> <span class="todo">TODO</span></a>

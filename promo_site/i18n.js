@@ -1,6 +1,6 @@
 /* 승급의 계단 홍보 사이트 — 영어 · 중국어(간체) 글.
  * 한국어는 index.html 에 쓴 글이 원본이고, 여기에는 data-i18n 키마다 바꿔 넣을 글(HTML)만 둔다.
- * 게임 대사(스토리 자막 · 구조조정 한마디)는 게임 속 한국어 문구를 옮긴 것. 게임 자체는 한국어로만 나온다.
+ * 게임 대사(스토리 자막 · 구조조정 한마디)는 게임 속 한국어 문구를 옮긴 것. 체험판(demo_api)은 한국어로만 나온다.
  */
 window.STAIRS_I18N = {
   // 한국어는 페이지 본문이 원본. 여기에는 탭 제목·설명만 둔다 (index.en.html · index.zh.html 에서 한국어로 돌아올 때 쓴다 — index.html <head> 와 같게)
@@ -20,7 +20,8 @@ window.STAIRS_I18N = {
     'hero.alt': '승급의 계단',
     'hero.pitch': 'You finally landed a job at a big company. Then, one late night at your desk, a notice drops in front of you.<br><b>Get promoted within 30 days, or you\'re fired.</b> Only one way out — climb to the very top.',
     'hero.cta': '▶ Play the demo now',
-    'hero.note': 'No install — plays in PC and phone browsers · Free / price:',
+    'hero.full': 'Play the full game (itch.io) ↗',
+    'hero.note': 'No install — plays in PC and phone browsers · Free',
     'story.h2': 'Story',
     'story.a1': 'An office desk at night',
     'story.a2': 'A notice stamped by HR: "D-30 until restructuring"',
@@ -33,10 +34,10 @@ window.STAIRS_I18N = {
     'story.hook': '"And then I\'ll blow this whole company sky-high."',
     'story.note': 'What waits at the top? Climb up and find out for yourself.',
     'trial.h2': 'Demo',
-    'trial.lead': 'No install, no menus — straight to the 1st floor. Click the screen to clock in (sound turns on). The game itself is in Korean.',
+    'trial.lead': 'No install, no menus — straight to the 1st floor. Click the screen to clock in (sound turns on). This demo is in Korean; the full game on itch.io also comes in English.',
     'trial.frame': 'Stairs of Promotion demo',
     'trial.end': '<b>End of the demo!</b> The top is still a long way up.',
-    'trial.endbtn': '▶ Continue in the full game',
+    'trial.endbtn': '▶ Play the full game (itch.io) ↗',
     'trial.fs': '⛶ Fullscreen',
     'k.climb': 'climb', 'k.parry': 'parry', 'k.pause': 'pause', 'k.rotate': '· On phones, turn sideways',
     'about.h2': 'Climb. Parry. Survive.',
@@ -83,7 +84,7 @@ window.STAIRS_I18N = {
     'media.a4': 'Office stairs on the 23rd floor', 'media.a5': 'Practice mode', 'media.a6': 'Restructuring results screen',
     'final.h2': 'D-30. Time to clock in.',
     'final.cta': '▶ Start work',
-    'foot.store': 'Store', 'foot.sns': 'Social', 'foot.press': 'Press kit', 'foot.contact': 'Contact',
+    'foot.sns': 'Social', 'foot.press': 'Press kit', 'foot.contact': 'Contact',
     taunts: [
       'Thanks for your hard work. You can put your things in the box.',
       'At this point, even HR has nothing to say.',
@@ -108,7 +109,8 @@ window.STAIRS_I18N = {
     'hero.alt': 'Stairs of Promotion',
     'hero.pitch': '好不容易进了大企业。某个加班的深夜，一张通知落在了办公桌上。<br><b>30 天内不升职，就被开除。</b>只剩一条路——一直爬到顶层。',
     'hero.cta': '▶ 立即试玩',
-    'hero.note': '无需安装，PC 和手机浏览器均可游玩 · 是否免费 / 价格：',
+    'hero.full': '玩完整版（itch.io）↗',
+    'hero.note': '无需安装，PC 和手机浏览器均可游玩 · 免费',
     'story.h2': '故事',
     'story.a1': '深夜的办公桌',
     'story.a2': '盖着人事部印章的“距离裁员 D-30”通知',
@@ -121,10 +123,10 @@ window.STAIRS_I18N = {
     'story.hook': '“然后……把这家公司整个炸飞。”',
     'story.note': '顶层等着你的是什么？亲自爬上去看看吧。',
     'trial.h2': '试玩',
-    'trial.lead': '无需安装，没有菜单，直接从 1 楼开始。点击画面即可上班（声音会打开）。游戏本体为韩语。',
+    'trial.lead': '无需安装，没有菜单，直接从 1 楼开始。点击画面即可上班（声音会打开）。试玩版为韩语；itch.io 上的完整版支持中文。',
     'trial.frame': '升职阶梯 试玩',
     'trial.end': '<b>试玩结束！</b>离顶层还远着呢。',
-    'trial.endbtn': '▶ 在完整版中继续',
+    'trial.endbtn': '▶ 玩完整版（itch.io）↗',
     'trial.fs': '⛶ 全屏',
     'k.climb': '爬楼', 'k.parry': '格挡', 'k.pause': '暂停', 'k.rotate': '· 手机请横屏',
     'about.h2': '爬楼、格挡、撑下去',
@@ -171,7 +173,7 @@ window.STAIRS_I18N = {
     'media.a4': '23 楼办公室的楼梯', 'media.a5': '练习模式', 'media.a6': '裁员结算画面',
     'final.h2': 'D-30。今天也去上班吧。',
     'final.cta': '▶ 开始工作',
-    'foot.store': '商店', 'foot.sns': '社交媒体', 'foot.press': '媒体资料', 'foot.contact': '联系',
+    'foot.sns': '社交媒体', 'foot.press': '媒体资料', 'foot.contact': '联系',
     taunts: [
       '辛苦了。东西装进箱子里就行。',
       '这样一来，连人事部都无话可说了。',
