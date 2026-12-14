@@ -6,11 +6,11 @@
   'use strict';
   var API = 'https://jzizmornjrehbkdwutli.supabase.co/rest/v1/', KEY = 'sb_publishable_qB_CuYYEvoPL4S6gRkQC8Q_ltt7X7ZR', PAGE = 40, MAX = 200;
   var UI = {
-    ko: { body: '여기에 적어 주세요', name: '이름 (안 써도 됩니다)', anon: '익명', color: '색', go: '붙이기', more: '더 보기', none: '아직 붙은 쪽지가 없습니다. 첫 장을 붙여 주세요.', ok: '붙였습니다. 고맙습니다!',
+    ko: { body: '여기에 적어 주세요', name: '이름 (안 써도 됩니다)', anon: '익명', color: '색', go: '붙이기', more: '더 보기', ok: '붙였습니다. 고맙습니다!',
       empty: '내용을 적어 주세요.', long: '조금만 줄여 주세요.', link: '링크는 붙일 수 없습니다.', slow: '잠시 쉬었다가 10분쯤 뒤에 다시 붙여 주세요.', net: '붙이지 못했습니다. 잠시 뒤 다시 해 주세요.', load: '쪽지를 불러오지 못했습니다. 잠시 뒤 새로 고쳐 주세요.' },
-    en: { body: 'Write here', name: 'Name (optional)', anon: 'Anonymous', color: 'Color', go: 'Stick it', more: 'Show more', none: 'No notes yet. Be the first to stick one.', ok: 'Stuck. Thank you!',
+    en: { body: 'Write here', name: 'Name (optional)', anon: 'Anonymous', color: 'Color', go: 'Stick it', more: 'Show more', ok: 'Stuck. Thank you!',
       empty: 'Please write something first.', long: 'Please make it a little shorter.', link: 'Links can\'t be posted.', slow: 'Take a short break and try again in about 10 minutes.', net: 'Could not stick it. Please try again shortly.', load: 'Could not load the notes. Please refresh in a moment.' },
-    zh: { body: '写在这里', name: '名字（可不填）', anon: '匿名', color: '颜色', go: '贴上去', more: '查看更多', none: '还没有便利贴，来贴第一张吧。', ok: '贴好了，谢谢！',
+    zh: { body: '写在这里', name: '名字（可不填）', anon: '匿名', color: '颜色', go: '贴上去', more: '查看更多', ok: '贴好了，谢谢！',
       empty: '请先写点内容。', long: '请再写短一点。', link: '不能贴链接。', slow: '先休息一下，大约10分钟后再来贴。', net: '没贴上，请稍后再试。', load: '便利贴加载失败，请稍后刷新。' }
   };
   var wall = document.getElementById('wall');
@@ -66,7 +66,7 @@
     var u = UI[lang()];
     body.placeholder = u.body; body.setAttribute('aria-label', u.body); name.placeholder = u.name; name.setAttribute('aria-label', u.name); go.textContent = u.go; dots.setAttribute('aria-label', u.color);
     [].forEach.call(dots.children, function (b, i) { b.setAttribute('aria-label', u.color + ' ' + (i + 1)); });
-    info.textContent = state === 'fail' ? u.load : state === 'ok' && !notes.length ? u.none : ''; btn.textContent = u.more; btn.hidden = !more; say(msgKey, bad);
+    info.textContent = state === 'fail' ? u.load : ''; btn.textContent = u.more; btn.hidden = !more; say(msgKey, bad);
   }
   function load() {
     btn.disabled = true;
