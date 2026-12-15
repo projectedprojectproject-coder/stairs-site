@@ -3,7 +3,7 @@
 규칙 · 수치 · 그림은 그대로. 바꾸는 것은 아래뿐이고, 게임 코드가 바뀌어 자리를 못 찾으면 멈춘다(assert).
   - 첫 입력과 함께 바로 1층부터 (인트로 · 타이틀 · 로비 없음), END 층에 오르면 판이 끝난다
   - 주소 뒤 매개변수는 lang 만 받는다 (bot · demo · cs · seed · nointro 등은 무시)
-  - 무한 · 연습 모드, 장애물 보기, 로비 · 타이틀로 가는 길을 막는다
+  - 무한 모드, 장애물 보기, 로비 · 타이틀로 가는 길을 막는다. 인턴십(튜토리얼)은 일시정지 창에서 연다
   - 결과 화면: 층수를 보이지 않고, '로비로' 자리에 전체 게임(itch.io). 일시정지의 '메인으로' 자리에 홈페이지로
 기록(localStorage)은 전체 게임과 섞이지 않게 열쇠 이름을 따로 쓴다.
 
@@ -73,7 +73,14 @@ put("if (screen === 'result') { screen = 'lobby'; focus = 0; return; }", "if (sc
 put("Object.assign(btn('start', '시작하기', 122, 98, 76, 18, function () { screen = 'lobby'; focus = 0; }, 10), { tone: 'red' }),",
     "Object.assign(btn('start', '시작하기', 122, 98, 76, 18, function () { startNormal(); }, 10), { tone: 'red' }),")
 line("btn('endless', '무한 모드'", '')
-line("btn('practice', '연습 모드'", '')
+line("btn('intern', '인턴십'", '')
+# 인턴십(튜토리얼): 로비가 없으니 일시정지 창에서 연다. 인턴십 중에는 '업무 시작'으로 새 판, 다 마치면 '로비로' 대신 '업무 시작'
+put("].concat(run && run.intern ? [btn('skip', '과제 건너뛰기', 100, 138, 120, 14, internSkip)] : [], [",
+    "].concat(run && run.intern ? [btn('skip', '과제 건너뛰기', 100, 138, 120, 14, internSkip), btn('work', '업무 시작', 100, 156, 120, 14, function () { startNormal(); })]"
+    " : [btn('intern', '인턴십', 100, 138, 120, 14, startIntern)], [")
+put("const ph = run.intern ? 118 : 100;", "const ph = run.intern ? 136 : 118;   // 체험판: 인턴십 · 업무 시작 버튼 자리")
+put("return btn('icard', '로비로', 110, 134, 100, 16, function () { run = null; screen = 'lobby'; focus = 0; }, 8);",
+    "return btn('icard', '업무 시작', 110, 134, 100, 16, function () { startNormal(); }, 8);")
 # 첫 입력: 소리를 켜고 컷신 없이 바로 시작
 put("if (cs && cs.gate) { cs.gate = false; return; }", "if (cs && cs.gate) { cs.gate = false; cs.instant = true; return; }", 2)
 put("  if (!assetsReady || cs.freeze || cs.gate) return;", "  if (!assetsReady || cs.freeze || cs.gate) return;\n  if (cs.instant) { skipCutscene(); return; }   // 체험판: 그림이 다 온 뒤 바로 1층\n ")
